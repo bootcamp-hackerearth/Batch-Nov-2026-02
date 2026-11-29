@@ -11,3 +11,4 @@ bed_service.add_bed(bed2)
 
 print("\nAll Beds:")
 bed_service.view_all_beds()
+
