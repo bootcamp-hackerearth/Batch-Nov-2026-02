@@ -1,6 +1,5 @@
 from models.bed import Bed
 from services.bed_service import BedService
-
 bed_service = BedService()
 def display_menu():
     print("\n===== BED MANAGEMENT SYSTEM =====")
