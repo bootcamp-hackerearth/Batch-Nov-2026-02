@@ -1,6 +1,4 @@
 from datetime import datetime
-
-from models import bed
 from models.bed import Bed
 import json
 from pathlib import Path
@@ -149,4 +147,33 @@ class BedService:
           print(f"Isolation Type: {bed.isolation_type}")
           print(f"Status: {bed.status}")
           print("----------------------")
+        
           
+    def filter_bed_by_status(self, status):      
+        valid_statuses = [
+            "available",
+            "occupied",
+            "reserved",
+            "cleaning",
+            "blocked"
+        ]
+        status = status.lower()
+        if status not in valid_statuses:
+            print("Invalid bed status!")
+            return
+        filtered_beds = [
+            bed for bed in self.beds
+            if bed.status.lower() == status
+        ]
+        if not filtered_beds:
+            print(f"No beds found with status: {status}")
+            return
+        print(f"\n--- Beds with status: {status} ---")
+
+        for bed in filtered_beds:
+            print(
+                f"Bed ID: {bed.bed_id}, "
+                f"Ward: {bed.ward}, "
+                f"Room: {bed.room}, "
+                f"Status: {bed.status}"
+            )

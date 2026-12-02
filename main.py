@@ -9,7 +9,9 @@ def display_menu():
     print("4. Search Bed")
     print("5. Update Bed Information")
     print("6. Manage Bed Status")
-    print("7. Exit")
+    print("7. Filter Beds by Ward")
+    print("8. Filter Beds by Status")
+    print("9. Exit")
 def main():
     while True:
         display_menu()
@@ -48,7 +50,18 @@ def main():
             bed_id = input("Enter Bed ID: ")
             new_status = input("Enter New Status: ").lower()
             bed_service.update_bed_status(bed_id, new_status)
-        elif choice == "7":
+        elif choice == "7":    
+            ward = input("Enter Ward: ")
+            beds = bed_service.filter_bed_by_ward(ward)
+            if beds:
+                for bed in beds:
+                    print(bed.to_dict())
+            else:
+                print("No beds found in this ward!")
+        elif choice == "8":
+            status = input("Enter Bed Status: ")
+            bed_service.filter_bed_by_status(status)
+        elif choice == "9":
             print("Exiting Bed Management System...")
             break
         else:

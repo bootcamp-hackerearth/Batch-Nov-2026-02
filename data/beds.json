@@ -25,5 +25,14 @@
         "isolation_type": "contact",
         "status": "occupied",
         "status_since": "2026-11-29T18:59:06.908458"
+    },
+    {
+        "bed_id": "B103",
+        "ward": "ICU",
+        "room": "R103",
+        "gender_rule": "female",
+        "isolation_type": "",
+        "status": "available",
+        "status_since": "2026-12-01T22:08:12.099703"
     }
 ]
