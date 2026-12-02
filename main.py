@@ -47,9 +47,20 @@ def main():
             bed_id = input("Enter Bed ID to update: ")
             bed_service.update_bed(bed_id)
         elif choice == "6":
+    
             bed_id = input("Enter Bed ID: ")
             new_status = input("Enter New Status: ").lower()
-            bed_service.update_bed_status(bed_id, new_status)
+
+            patient_ref = None
+
+            if new_status == "occupied":
+                patient_ref = input("Enter Patient Reference: ")
+
+            bed_service.update_bed_status(
+                bed_id,
+                new_status,
+                patient_ref
+            )
         elif choice == "7":    
             ward = input("Enter Ward: ")
             beds = bed_service.filter_bed_by_ward(ward)
