@@ -14,8 +14,8 @@
         "room": "R102",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "available",
-        "status_since": "2026-11-26T08:24:25.909407"
+        "status": "reserved",
+        "status_since": "2026-12-03T02:08:22.934480"
     },
     {
         "bed_id": "B104",

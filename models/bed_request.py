@@ -5,12 +5,10 @@ from typing import Any
 class BedRequest:
 
     VALID_URGENCY_LEVELS = {
-    "routine",
-    "low",
+     "low",
     "medium",
     "high",
-    "critical",
-    "immediate"
+    "critical"
 }
     VALID_ISOLATION_TYPES = {
     "none",
@@ -29,7 +27,8 @@ class BedRequest:
     gender: str,
     requested_at: str | None = None,
     assigned_bed_id: str | None = None,
-    status: str = "pending"
+    status: str = "pending",
+    priority_score: int | None = None
     ):
         if not request_id or not request_id.strip():
             raise ValueError("requst ID cannot be empty")
@@ -63,6 +62,18 @@ class BedRequest:
         self.requested_at = requested_at
         self.assigned_bed_id = assigned_bed_id
         self.status = status.lower()
+        self.priority_score = priority_score
+
+    def __str__(self):
+        return (
+        f"Request ID: {self.request_id}, "
+        f"Patient: {self.patient_ref}, "
+        f"Urgency: {self.urgency}, "
+        f"Ward: {self.requested_ward}, "
+        f"Gender: {self.gender}, "
+        f"Isolation: {self.needs_isolation}, "
+        f"Status: {self.status}"
+    )
 
 
     @classmethod
@@ -96,7 +107,8 @@ class BedRequest:
             "gender": self.gender,
             "requested_at": self.requested_at,
             "assigned_bed_id": self.assigned_bed_id,
-            "status": self.status
+            "status": self.status,
+            "priority_score": self.priority_score
         }
 
     @classmethod
@@ -117,7 +129,8 @@ class BedRequest:
             gender=data["gender"],
             requested_at=data.get("requested_at"),
             assigned_bed_id=data.get("assigned_bed_id"),
-            status=data.get("status", "pending")
+            status=data.get("status", "pending"),
+            priority_score=data.get("priority_score")
         )
 
     def __str__(self) -> str:
@@ -127,5 +140,6 @@ class BedRequest:
             f"Patient: {self.patient_ref}, "
             f"Ward: {self.requested_ward}, "
             f"Urgency: {self.urgency}, "
-            f"Status: {self.status}"
+            f"Status: {self.status}",
+            f"Priority Score: {self.priority_score}"
         )

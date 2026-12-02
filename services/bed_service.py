@@ -18,7 +18,7 @@ class BedService:
         with open(self.file_path, "r") as file:
             data = json.load(file)
         self.beds = [Bed.from_dict(item) for item in data]
-
+    
     def save_beds(self):
         data = [bed.to_dict() for bed in self.beds]
         with open(self.file_path, "w") as file:

@@ -8,10 +8,11 @@ URGENCY_SCORES = {
 }
 
 def calculate_priority(request):
-    urgency=request["urgency"].lower()
+    urgency=request.urgency.lower()
+    
     urgency_score=URGENCY_SCORES[urgency]
 
-    requested_at=datetime.fromisoformat(request["requested_at"])
+    requested_at=datetime.fromisoformat(request.requested_at)
 
     current_time=datetime.now()
 
