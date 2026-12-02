@@ -5,8 +5,9 @@
         "room": "B101",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "available",
-        "status_since": "2026-11-26T08:24:25.909407"
+        "status": "occupied",
+        "status_since": "2026-12-02T09:04:04.094866+00:00",
+        "current_patient_ref": "hema123"
     },
     {
         "bed_id": "B102",
@@ -15,7 +16,8 @@
         "gender_rule": "any",
         "isolation_type": "none",
         "status": "available",
-        "status_since": "2026-11-26T08:24:25.909407"
+        "status_since": "2026-11-26T08:24:25.909407",
+        "current_patient_ref": null
     },
     {
         "bed_id": "B104",
@@ -24,7 +26,8 @@
         "gender_rule": "female",
         "isolation_type": "contact",
         "status": "occupied",
-        "status_since": "2026-11-29T18:59:06.908458"
+        "status_since": "2026-11-29T18:59:06.908458",
+        "current_patient_ref": null
     },
     {
         "bed_id": "B103",
@@ -33,6 +36,27 @@
         "gender_rule": "female",
         "isolation_type": "",
         "status": "available",
-        "status_since": "2026-12-01T22:08:12.099703"
+        "status_since": "2026-12-01T22:08:12.099703",
+        "current_patient_ref": null
+    },
+    {
+        "bed_id": "B105",
+        "ward": "ICU",
+        "room": "R105",
+        "gender_rule": "female",
+        "isolation_type": "",
+        "status": "available",
+        "status_since": "2026-12-02T04:57:11.683090+00:00",
+        "current_patient_ref": null
+    },
+    {
+        "bed_id": "B106",
+        "ward": "ICU",
+        "room": "R105",
+        "gender_rule": "any",
+        "isolation_type": "",
+        "status": "available",
+        "status_since": "2026-12-02T06:00:33.261778+00:00",
+        "current_patient_ref": null
     }
 ]
