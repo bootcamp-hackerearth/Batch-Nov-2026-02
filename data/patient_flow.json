@@ -49,13 +49,25 @@
             "to_bed_id": null,
             "applied": true,
             "anomaly": null
+        },
+        {
+            "source_system": "ECI",
+            "source_seq": 1,
+            "event_type": "admit",
+            "patient_ref": "hema123",
+            "from_bed_id": null,
+            "to_bed_id": "B102",
+            "applied": true,
+            "anomaly": null
         }
     ],
     "last_applied": {
-        "HIC": 5
+        "HIC": 5,
+        "ECI": 1
     },
     "feed_state": {
-        "HIC": "ok"
+        "HIC": "ok",
+        "ECI": "ok"
     },
     "resend_requests": []
 }

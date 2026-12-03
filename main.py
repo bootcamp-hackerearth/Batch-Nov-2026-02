@@ -1,24 +1,125 @@
 
+from models.bed import Bed
 from services.bed_service import BedService
 from services.patient_flow import PatientFlowService, EventLog
 from services.cleaning_service import CleaningManager
-
-from models.bed import Bed
 from models.adt_event import AdmitEvent, DischargeEvent, TransferEvent
 
+
+# ==================================================
+# INITIALIZE SERVICES
+# ==================================================
+
 bed_service = BedService()
-
 event_log = EventLog()
-patient_flow = PatientFlowService(bed_service.beds, event_log)
 
+patient_flow = PatientFlowService(
+    beds=bed_service.beds,
+    log=event_log
+)
+
+# Pass the existing BedService object
 cleaning_manager = CleaningManager(bed_service)
 
-#Bed Inventory Menu
+
+# ==================================================
+# BED INVENTORY FUNCTIONS
+# ==================================================
+
+def add_new_bed():
+    print("\n--- Add New Bed ---")
+
+    bed_id = input("Enter Bed ID: ")
+    ward = input("Enter Ward: ")
+    room = input("Enter Room: ")
+    gender_rule = input("Enter Gender Rule (any/male/female): ").lower()
+    isolation_type = input(
+        "Enter Isolation Type (none/contact/droplet/airborne): "
+    ).lower()
+
+    bed = Bed(
+        bed_id=bed_id,
+        ward=ward,
+        room=room,
+        gender_rule=gender_rule,
+        isolation_type=isolation_type
+    )
+
+    bed_service.add_bed(bed)
+
+
+def search_bed():
+    bed_id = input("Enter Bed ID: ")
+    bed = bed_service.search_bed(bed_id)
+
+    if bed is None:
+        print("Bed not found!")
+    else:
+        print("\n--- Bed Details ---")
+        print(f"Bed ID: {bed.bed_id}")
+        print(f"Ward: {bed.ward}")
+        print(f"Room: {bed.room}")
+        print(f"Gender Rule: {bed.gender_rule}")
+        print(f"Isolation Type: {bed.isolation_type}")
+        print(f"Status: {bed.status}")
+        print(f"Patient Reference: {bed.current_patient_ref}")
+
+
+def filter_beds_by_ward():
+    ward = input("Enter Ward Name: ")
+    beds = bed_service.filter_bed_by_ward(ward)
+
+    if not beds:
+        print("No beds found in this ward.")
+        return
+
+    for bed in beds:
+        print(
+            f"Bed ID: {bed.bed_id}, "
+            f"Room: {bed.room}, "
+            f"Status: {bed.status}"
+        )
+
+
+def manage_bed_status():
+    bed_id = input("Enter Bed ID: ")
+    new_status = input("Enter New Status: ").lower()
+
+    patient_ref = None
+
+    if new_status == "occupied":
+        patient_ref = input("Enter Patient Reference: ")
+
+    bed_service.update_bed_status(
+        bed_id,
+        new_status,
+        patient_ref
+    )
+
+
+def filter_beds_by_status():
+    status = input(
+        "Enter Status (available/occupied/reserved/cleaning/blocked): "
+    ).lower()
+
+    beds = bed_service.filter_bed_by_status(status)
+
+    if not beds:
+        print("No beds found with this status.")
+        return
+
+    for bed in beds:
+        print(
+            f"Bed ID: {bed.bed_id}, "
+            f"Ward: {bed.ward}, "
+            f"Room: {bed.room}, "
+            f"Status: {bed.status}"
+        )
+
 
 def bed_inventory_menu():
-
     while True:
-        print("\n===== BED INVENTORY =====")
+        print("\n========== BED INVENTORY ==========")
         print("1. Add New Bed")
         print("2. View All Beds")
         print("3. View Available Beds")
@@ -27,28 +128,12 @@ def bed_inventory_menu():
         print("6. Manage Bed Status")
         print("7. Filter Beds by Ward")
         print("8. Filter Beds by Status")
-        print("9. Back to Main Menu")
+        print("0. Back to Main Menu")
 
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            bed_id = input("Enter Bed ID: ")
-            ward = input("Enter Ward: ")
-            room = input("Enter Room: ")
-            gender_rule = input("Enter Gender Rule (any/male/female): ")
-            isolation_type = input(
-                "Enter Isolation Type (none/contact/droplet/airborne): "
-            )
-
-            bed = Bed(
-                bed_id=bed_id,
-                ward=ward,
-                room=room,
-                gender_rule=gender_rule,
-                isolation_type=isolation_type
-            )
-
-            bed_service.add_bed(bed)
+            add_new_bed()
 
         elif choice == "2":
             bed_service.view_all_beds()
@@ -57,175 +142,263 @@ def bed_inventory_menu():
             bed_service.view_available_beds()
 
         elif choice == "4":
-            bed_id = input("Enter Bed ID: ")
-            bed = bed_service.search_bed(bed_id)
-
-            if bed:
-                print("\nBed Found")
-                print("Bed ID:", bed.bed_id)
-                print("Ward:", bed.ward)
-                print("Room:", bed.room)
-                print("Status:", bed.status)
-                print("Isolation:", bed.isolation_type)
-            else:
-                print("Bed not found!")
+            search_bed()
 
         elif choice == "5":
-            bed_id = input("Enter Bed ID to update: ")
+            bed_id = input("Enter Bed ID: ")
             bed_service.update_bed(bed_id)
 
         elif choice == "6":
-            bed_id = input("Enter Bed ID: ")
-            new_status = input("Enter New Status: ").lower()
-
-            patient_ref = None
-
-            if new_status == "occupied":
-                patient_ref = input("Enter Patient Reference: ")
-
-            bed_service.update_bed_status(
-                bed_id,
-                new_status,
-                patient_ref
-            )
+            manage_bed_status()
 
         elif choice == "7":
-            ward = input("Enter Ward: ")
-            beds = bed_service.filter_bed_by_ward(ward)
-
-            if beds:
-                for bed in beds:
-                    print(
-                        bed.bed_id,
-                        bed.ward,
-                        bed.room,
-                        bed.status
-                    )
-            else:
-                print("No beds found in this ward.")
+            filter_beds_by_ward()
 
         elif choice == "8":
-            status = input("Enter Status: ").lower()
-            beds = bed_service.filter_bed_by_status(status)
+            filter_beds_by_status()
 
-            if beds:
-                for bed in beds:
-                    print(
-                        bed.bed_id,
-                        bed.ward,
-                        bed.room,
-                        bed.status
-                    )
-            else:
-                print("No beds found with this status.")
-
-        elif choice == "9":
+        elif choice == "0":
             break
 
         else:
             print("Invalid choice!")
 
 
-#patient Flow Menu
+# ==================================================
+# PATIENT FLOW FUNCTIONS
+# ==================================================
+
+def receive_adt_event():
+    print("\n--- Configure / Select Source ---")
+    source_system = input("Enter Source System: ").strip()
+
+    if source_system not in patient_flow.last_applied:
+        start_seq = int(input("Enter Starting Sequence Number: "))
+        patient_flow.set_start(source_system, start_seq)
+
+    else:
+        print("Existing source selected.")
+
+    print("\nSelect Event Type")
+    print("1. Admit")
+    print("2. Discharge")
+    print("3. Transfer")
+
+    choice = input("Enter choice: ")
+
+    source_seq = int(input("Enter Source Sequence Number: ").strip())
+    patient_ref = input("Enter Patient Reference: ").strip()
+
+    if choice == "1":
+        to_bed_id = input("Enter Destination Bed ID: ").strip()
+
+        if bed_service.search_bed(to_bed_id) is None:
+            print("Destination bed not found!")
+            return
+
+        event = AdmitEvent(
+            source_system,
+            source_seq,
+            patient_ref,
+            to_bed_id
+        )
+
+    elif choice == "2":
+        from_bed_id = input("Enter Current Bed ID: ").strip()
+
+        if bed_service.search_bed(from_bed_id) is None:
+            print("Current bed not found!")
+            return
+
+        event = DischargeEvent(
+            source_system,
+            source_seq,
+            patient_ref,
+            from_bed_id
+        )
+
+    elif choice == "3":
+        from_bed_id = input("Enter Current Bed ID: ").strip()
+        to_bed_id = input("Enter Destination Bed ID: ").strip()
+
+        if bed_service.search_bed(from_bed_id) is None:
+            print("Source bed not found!")
+            return
+
+        if bed_service.search_bed(to_bed_id) is None:
+            print("Destination bed not found!")
+            return
+
+        event = TransferEvent(
+            source_system,
+            source_seq,
+            patient_ref,
+            from_bed_id,
+            to_bed_id
+        )
+
+    else:
+        print("Invalid event type!")
+        return
+
+    # Process ADT event
+    result = patient_flow.handle(event)
+
+    bed_service.save_beds()
+
+    print("\nEvent Result:", result)
+
+    if event.anomaly:
+        print("Anomaly:", event.anomaly)
+
+    # AUTOMATIC CLEANING TASK CREATION AFTER DISCHARGE
+    if (
+        choice == "2"
+        and event.applied
+        and not event.anomaly
+    ):
+        discharged_bed = bed_service.search_bed(
+            event.from_bed_id
+        )
+
+        if discharged_bed and discharged_bed.status == "cleaning":
+            print("\nCreating Cleaning Task...")
+
+            cleaning_manager.create_task(
+                discharged_bed.bed_id
+            )
+
+
+def view_event_history():
+    if len(event_log) == 0:
+        print("No events available.")
+        return
+
+    print("\n--- ADT Event History ---")
+
+    for event in event_log:
+        print(
+            f"Source: {event.source_system}, "
+            f"Sequence: {event.source_seq}, "
+            f"Type: {event.event_type}, "
+            f"Patient: {event.patient_ref}, "
+            f"Applied: {event.applied}, "
+            f"Anomaly: {event.anomaly}"
+        )
+
+
+def view_patient_history():
+    patient_ref = input("Enter Patient Reference: ").strip()
+    found = False
+
+    print("\n--- Patient Event History ---")
+    print("Patient:", patient_ref)
+
+    for event in event_log:
+        if event.patient_ref == patient_ref:
+            found = True
+
+            print("\nSequence:", event.source_seq)
+            print("Event:", event.event_type)
+            print("Source System:", event.source_system)
+
+            if event.event_type == "admit":
+                print("To Bed:", event.to_bed_id)
+
+            elif event.event_type == "discharge":
+                print("From Bed:", event.from_bed_id)
+
+            elif event.event_type == "transfer":
+                print("From Bed:", event.from_bed_id)
+                print("To Bed:", event.to_bed_id)
+
+            if event.applied:
+                print("Status: Applied")
+            else:
+                print("Status: Held")
+
+            print("Anomaly:", event.anomaly)
+
+    if not found:
+        print("No history found for this patient.")
+
+
+def check_feed_status():
+    source_system = input("Enter Source System: ").strip()
+
+    if source_system not in patient_flow.last_applied:
+        print("Source system is not configured!")
+        return
+
+    missing = patient_flow.check_gaps(source_system)
+
+    print("\n--- Feed Status ---")
+    print("Feed State:", patient_flow.feed_state[source_system])
+    print("Last Applied Sequence:", patient_flow.last_applied[source_system])
+
+    if missing:
+        print("Missing Sequences:", missing)
+        print("Resend Requests:", patient_flow.resend_requests)
+
+    else:
+        print("No sequence gaps found.")
+
 
 def patient_flow_menu():
-
     while True:
-        print("\n===== PATIENT FLOW =====")
-        print("1. Admit Patient")
-        print("2. Discharge Patient")
-        print("3. Transfer Patient")
-        print("4. Check Sequence Gaps")
-        print("5. Back to Main Menu")
-
-        choice = input("Enter your choice: ")
-
-        if choice in ("1", "2", "3"):
-
-            print("\n--- Configure / Select Source ---")
-
-            source_system = input("Enter Source System: ")
-            source_seq = int(input("Enter Source Sequence Number: "))
-            patient_ref = input("Enter Patient Reference: ")
-
-            event = None
-            discharge_bed_id = None
-
-            if choice == "1":
-                to_bed_id = input("Enter Destination Bed ID: ")
-
-                event = AdmitEvent(
-                    source_system,
-                    source_seq,
-                    patient_ref,
-                    to_bed_id
-                )
-
-            elif choice == "2":
-                from_bed_id = input("Enter Source Bed ID: ")
-                discharge_bed_id = from_bed_id
-
-                event = DischargeEvent(
-                    source_system,
-                    source_seq,
-                    patient_ref,
-                    from_bed_id
-                )
-
-            elif choice == "3":
-                from_bed_id = input("Enter Source Bed ID: ")
-                to_bed_id = input("Enter Destination Bed ID: ")
-
-                event = TransferEvent(
-                    source_system,
-                    source_seq,
-                    patient_ref,
-                    from_bed_id,
-                    to_bed_id
-                )
-
-
-            result = patient_flow.handle(event)
-
-            print("\nEvent Result:", result)
-            if discharge_bed_id is not None:
-
-                bed = bed_service.search_bed(discharge_bed_id)
-
-                if bed and bed.status == "cleaning":
-                    cleaning_manager.create_task(discharge_bed_id)
-
-        elif choice == "4":
-            source_system = input("Enter Source System: ")
-            patient_flow.check_gaps(source_system)
-
-        elif choice == "5":
-            break
-
-        else:
-            print("Invalid choice!")
-
-
-
-#Cleaning Management Menu
-
-
-def cleaning_management_menu():
-
-    while True:
-        print("\n===== CLEANING MANAGEMENT =====")
-        print("1. Create Cleaning Task")
-        print("2. View Cleaning Tasks")
-        print("3. Complete Cleaning Task")
-        print("4. Check Overdue Tasks")
-        print("5. Back to Main Menu")
+        print("\n========== PATIENT FLOW ==========")
+        print("1. Receive ADT Event")
+        print("2. View ADT Event History")
+        print("3. View Patient History")
+        print("4. Check Feed Status")
+        print("0. Back to Main Menu")
 
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            bed_id = input("Enter Bed ID: ")
+            receive_adt_event()
 
-            cleaning_manager.create_task(bed_id)
+        elif choice == "2":
+            view_event_history()
+
+        elif choice == "3":
+            view_patient_history()
+
+        elif choice == "4":
+            check_feed_status()
+
+        elif choice == "0":
+            break
+
+        else:
+            print("Invalid choice!")
+
+
+# ==================================================
+# CLEANING MANAGEMENT FUNCTIONS
+# ==================================================
+
+def create_cleaning_task():
+    print("\n--- Create Cleaning Task ---")
+
+    bed_id = input("Enter Bed ID: ").strip()
+
+    cleaning_manager.create_task(bed_id)
+
+
+def cleaning_management_menu():
+    while True:
+        print("\n========== CLEANING MANAGEMENT ==========")
+        print("1. Create Cleaning Task")
+        print("2. View Cleaning Tasks")
+        print("3. Complete Cleaning Task")
+        print("4. Check Overdue Tasks")
+        print("0. Back to Main Menu")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            create_cleaning_task()
 
         elif choice == "2":
             cleaning_manager.view_tasks()
@@ -234,34 +407,31 @@ def cleaning_management_menu():
             try:
                 task_id = int(input("Enter Cleaning Task ID: "))
                 cleaning_manager.complete_task(task_id)
+
             except ValueError:
                 print("Please enter a valid task ID.")
 
         elif choice == "4":
             cleaning_manager.check_overdue()
 
-        elif choice == "5":
+        elif choice == "0":
             break
 
         else:
             print("Invalid choice!")
 
 
-
-
-#Main
+# ==================================================
+# MAIN MENU
+# ==================================================
 
 def main():
-
     while True:
-        print("\n===================================")
-        print("     HOSPITAL MANAGEMENT SYSTEM")
-        print("===================================")
-
-        print("1. Bed Inventory")
-        print("2. Patient Flow")
+        print("\n========== HOSPITAL MANAGEMENT SYSTEM ==========")
+        print("1. Bed Inventory Management")
+        print("2. Patient Flow Management")
         print("3. Cleaning Management")
-        print("4. Exit")
+        print("0. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -274,12 +444,12 @@ def main():
         elif choice == "3":
             cleaning_management_menu()
 
-        elif choice == "4":
-            print("Thank you for using Hospital Management System!")
+        elif choice == "0":
+            print("Exiting Hospital Management System...")
             break
 
         else:
-            print("Invalid choice! Please try again.")
+            print("Invalid choice!")
 
 
 if __name__ == "__main__":
