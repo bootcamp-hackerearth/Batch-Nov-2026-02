@@ -1,14 +1,6 @@
-from dbm import error
-
 
 from models.bed import Bed
 from services.bed_service import BedService
-from services.request_service import RequestService
-from services.bed_service import BedService
-from services.request_service import RequestService
-from services.assignment_service import AssignmentService
-
-
 from services.patient_flow import PatientFlowService, EventLog
 from services.cleaning_service import CleaningManager
 from models.adt_event import AdmitEvent, DischargeEvent, TransferEvent
@@ -175,13 +167,11 @@ def bed_inventory_menu():
 
         elif choice == "3":
             bed_service.view_available_beds()
-        elif choice=="4":
-            request_menu()
 
-        elif choice == "5":
+        elif choice == "4":
             search_bed()
 
-        elif choice == "6":
+        elif choice == "5":
             bed_id = input("Enter Bed ID: ")
             bed_service.update_bed(bed_id)
 
