@@ -1,12 +1,12 @@
 
 
-from flask import request
+
 
 
 def check_gender_compatibility(bed,request):
 
-    bed_gender_rule = bed.gender_rule
-    patient_gender = request.gender
+    bed_gender_rule = bed.gender_rule.strip().lower()
+    patient_gender = request.gender.strip().lower()
 
     if bed_gender_rule=="any":
         return True
@@ -19,17 +19,17 @@ def check_gender_compatibility(bed,request):
 def check_isolation_compatibility(bed,request):
 
 
-    bed_isolation=bed.isolation_type
-    required_isolation=request.needs_isolation
+    bed_isolation=bed.isolation_type.strip().lower()
+    required_isolation=request.needs_isolation.strip().lower()
 
     return bed_isolation==required_isolation
 
 
 def is_bed_compatible(bed,request):
-    if bed.status!="available":
+    if bed.status.strip().lower()!="available":
         return False
 
-    if bed.ward!=request.requested_ward:
+    if bed.ward.strip().lower()!=request.requested_ward.strip().lower():
         return False
 
     if not check_gender_compatibility(bed,request):

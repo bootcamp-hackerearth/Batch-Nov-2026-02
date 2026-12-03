@@ -1,3 +1,5 @@
+from dbm import error
+
 from models.bed import Bed
 from services.bed_service import BedService
 from services.request_service import RequestService
@@ -22,7 +24,7 @@ def display_menu():
 def request_menu():
 
 
-    bed_service = BedService()
+    
     request_service = RequestService()
     assignment_service = AssignmentService(
         bed_service,
@@ -61,13 +63,17 @@ def request_menu():
                 "Enter Urgency (low/medium/high/critical): "
             ).strip().lower()
 
-            request_service.add_request(
-                  patient_ref=patient_ref,
-                  urgency=urgency,
-                  needs_isolation=isolation,
-                  requested_ward=ward,
-                  gender=gender
-                                        )
+            try:
+                request_service.add_request(
+                patient_ref=patient_ref,
+                urgency=urgency,
+                needs_isolation=isolation,
+                requested_ward=ward,
+                gender=gender
+    )
+
+            except ValueError as error:
+                print(f"Error: {error}")
 
 
         elif choice == "2":

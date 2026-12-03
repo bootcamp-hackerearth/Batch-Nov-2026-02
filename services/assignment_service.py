@@ -133,13 +133,19 @@ class AssignmentService:
             print("\nNo pending requests available.")
             return
 
-        highest_priority_request = queue[0]
+        for request in queue:
 
-        request_id = highest_priority_request.request_id
+            compatible_beds=self.find_compatible_beds(request)
 
-        print("\nSelected request from priority queue:")
-        print(f"Request ID : {highest_priority_request.request_id}")
-        print(f"Patient    : {highest_priority_request.patient_ref}")
-        print(f"Priority   : {highest_priority_request.priority_score}")
+            if not compatible_beds:
+                continue
 
-        self.assign_bed_to_request(request_id)
+            
+            print("\nSelected request from priority queue:")
+            print(f"Request ID : {request.request_id}")
+            print(f"Patient    : {request.patient_ref}")
+            print(f"Priority   : {request.priority_score}")
+
+            self.assign_bed_to_request(request.request_id)
+            return
+        print("\nNo compatible beds available for any pending requests.")
