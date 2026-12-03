@@ -1,7 +1,7 @@
 from models.bed_request import BedRequest
 from storage.json_storage import load_data, save_data
-from models.priority import calculate_priority
-from models.priority_queue import sort_requests_by_priority
+from .priority import calculate_priority
+from .priority_queue import sort_requests_by_priority
 
 
 from datetime import datetime

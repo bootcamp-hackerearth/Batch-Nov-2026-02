@@ -11,7 +11,8 @@ DATA_FILES = [
     "bed_requests.json",
     "cleaning_tasks.json",
     "occupancy_snapshots.json",
-    "overrides.json"
+    "overrides.json",
+    "bed_assignments.json"
 ]
 
 

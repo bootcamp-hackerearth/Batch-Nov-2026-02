@@ -1,17 +1,45 @@
 
-from models.compatibility import is_bed_compatible
-from models.priority_queue import sort_requests_by_priority
-from models.priority import calculate_priority
+from .compatibility import is_bed_compatible
+from .priority_queue import sort_requests_by_priority
+from .priority import calculate_priority
+from models.bed_assignment import BedAssignment
+from storage.json_storage import load_data, save_data
 
 class AssignmentService:
 
     def __init__(self, bed_service, request_service):
         self.bed_service = bed_service
         self.request_service = request_service
+        self.assignments = []
+        self.load_assignments()
+
+    def load_assignments(self):
+        data = load_data("bed_assignments.json")
+        self.assignments = [
+            BedAssignment.from_dict(item)
+            for item in data
+        ]
+
+    def save_assignments(self):
+        data = [
+            assignment.to_dict()
+            for assignment in self.assignments
+        ]
+        save_data("bed_assignments.json", data)
+
+    def generate_assignment_id(self):
+        if not self.assignments:
+            return "ASN001"
+
+        max_number = max(
+            int(item.assignment_id.replace("ASN", ""))
+            for item in self.assignments
+        )
+        return f"ASN{max_number + 1:03d}"
 
     def find_compatible_beds(self, request):
 
-        self.bed_service.load_beds()
+        
 
         compatible_beds = []
 
@@ -108,6 +136,16 @@ class AssignmentService:
 
         self.request_service.save_requests()
 
+        self.load_assignments()
+        assignment = BedAssignment(
+            assignment_id=self.generate_assignment_id(),
+            request_id=request.request_id,
+            bed_id=selected_bed.bed_id,
+           
+        )
+        self.assignments.append(assignment)
+        self.save_assignments()
+
         print("\n========== BED ASSIGNMENT SUCCESSFUL ==========")
         print(f"Request ID : {request.request_id}")
         print(f"Patient    : {request.patient_ref}")
@@ -149,3 +187,21 @@ class AssignmentService:
             self.assign_bed_to_request(request.request_id)
             return
         print("\nNo compatible beds available for any pending requests.")
+
+    def view_assignment_history(self):
+        self.load_assignments()
+
+        if not self.assignments:
+            print("\nNo assignment history found.")
+            return
+
+        print("\n========== ASSIGNMENT HISTORY ==========")
+
+        for item in self.assignments:
+            print("----------------------------------------")
+            print(f"Assignment ID : {item.assignment_id}")
+            print(f"Request ID    : {item.request_id}")
+           
+            print(f"Bed ID        : {item.bed_id}")
+
+            print(f"Assigned At   : {item.assigned_at}")

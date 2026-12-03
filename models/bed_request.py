@@ -64,16 +64,7 @@ class BedRequest:
         self.status = status.lower()
         self.priority_score = priority_score
 
-    def __str__(self):
-        return (
-        f"Request ID: {self.request_id}, "
-        f"Patient: {self.patient_ref}, "
-        f"Urgency: {self.urgency}, "
-        f"Ward: {self.requested_ward}, "
-        f"Gender: {self.gender}, "
-        f"Isolation: {self.needs_isolation}, "
-        f"Status: {self.status}"
-    )
+    
 
 
     @classmethod
@@ -140,6 +131,6 @@ class BedRequest:
             f"Patient: {self.patient_ref}, "
             f"Ward: {self.requested_ward}, "
             f"Urgency: {self.urgency}, "
-            f"Status: {self.status}",
+            f"Status: {self.status},"
             f"Priority Score: {self.priority_score}"
         )
