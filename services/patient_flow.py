@@ -127,26 +127,46 @@ class PatientFlowService:
         with open(self.file_path,"w") as file:
             json.dump(data,file,indent=4)
 
-    def set_start(self,source_system,start_seq):
-        self.last_applied[source_system] = start_seq - 1
-        self.feed_state[source_system] = "ok"
-        self.save_patient_flow()
+    
+    def set_start(self, source_system, start_seq):
+        source_system = source_system.strip()
 
-    def receive(self,event):
+        if source_system not in self.last_applied:
+            self.last_applied[source_system] = start_seq - 1
+            self.feed_state[source_system] = "ok"
+            self.save_patient_flow()
+
+    def receive(self, event):
+        event.source_system = event.source_system.strip()
+        event.patient_ref = event.patient_ref.strip()
+
+        if event.from_bed_id:
+            event.from_bed_id = event.from_bed_id.strip()
+        if event.to_bed_id:
+            event.to_bed_id = event.to_bed_id.strip()
+
+        if event.source_system not in self.last_applied:
+            return False
         if event.source_seq <= self.last_applied[event.source_system]:
             return False
+
         try:
             self.log.add(event)
         except DuplicateEventError:
             return False
-
         return True
+
 
     def process(self,source_system):
         events_applied = []
 
         for event in self.log.pending(source_system,self.last_applied[source_system]):
-            event.apply_event(self.beds)
+            try:
+                event.apply_event(self.beds)
+            except Exception as error:
+                print(f"Failed to apply event {event.source_seq}: {error}")
+                break
+            
             self.last_applied[source_system] = event.source_seq
             events_applied.append(event)
         return events_applied

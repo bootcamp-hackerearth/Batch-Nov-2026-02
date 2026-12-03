@@ -46,9 +46,7 @@ class AdtEvent:
 
     @staticmethod
     def from_dict(data):
-
         event_type = data["event_type"]
-
         if event_type == "admit":
             event = AdmitEvent(
                 data["source_system"],
@@ -75,13 +73,9 @@ class AdtEvent:
             )
 
         else:
-            raise ValueError(
-                f"Unknown event type: {event_type}"
-            )
-
+            raise ValueError(f"Unknown event type: {event_type}")
         event.applied = data.get("applied", False)
         event.anomaly = data.get("anomaly")
-
         return event
 
 def find_bed(beds, bed_id):
@@ -108,12 +102,13 @@ class AdmitEvent(AdtEvent):
 
     def apply_event(self, beds):
         bed = find_bed(beds, self.to_bed_id)
+
         if bed is None:
             self.anomaly = "Bed not found!"
         elif bed.status in ("available", "reserved"):
             bed.set_status("occupied",self.patient_ref)
         else:
-            self.anomaly = ("Bed not free to make the admit event")
+            self.anomaly=("Bed not free to make the admit event")
         self.applied = True
 
 class DischargeEvent(AdtEvent):
@@ -142,11 +137,8 @@ class DischargeEvent(AdtEvent):
         ):
             bed.set_status("cleaning")
         else:
-            self.anomaly = (
-                "Discharging without a valid admission"
-            )
+            self.anomaly = ("Discharging without a valid admission")
         self.applied = True
-
 
 class TransferEvent(AdtEvent):
     def __init__(
@@ -175,27 +167,13 @@ class TransferEvent(AdtEvent):
         elif bed_toid is None:
             self.anomaly = "Destination bed not found!"
         elif self.from_bed_id == self.to_bed_id:
-            self.anomaly = (
-                "Source and destination beds cannot be the same"
-            )
-        elif (
-            bed_fromid.status == "occupied"
-            and self.patient_ref == bed_fromid.current_patient_ref
-        ):
-
+            self.anomaly=("Source and destination beds cannot be the same")
+        elif (bed_fromid.status == "occupied"and self.patient_ref == bed_fromid.current_patient_ref):
             if bed_toid.status in ("available", "reserved"):
                 bed_fromid.set_status("cleaning")
-                bed_toid.set_status(
-                    "occupied",
-                    self.patient_ref
-                )
+                bed_toid.set_status("occupied",self.patient_ref)
             else:
-                self.anomaly = (
-                    "Destination bed is not in free state"
-                )
+                self.anomaly=("Destination bed is not in free state")
         else:
-            self.anomaly = (
-                "Transfer event without a valid admission"
-            )
-
+            self.anomaly=("Transfer event without a valid admission")
         self.applied = True

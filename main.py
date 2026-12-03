@@ -120,25 +120,16 @@ def bed_inventory_menu():
         else:
             print("Invalid choice!")
 
-def configure_source():
-    source_system = input("Enter Source System: ")
-    if source_system in patient_flow.last_applied:
-        print("Source already configured!")
-        return source_system
-
-    start_seq = int(input("Enter Starting Sequence Number: "))
-    patient_flow.set_start(source_system, start_seq)
-    print("Source configured successfully!")
-
-    return source_system
 
 def receive_adt_event():
     print("\n--- Configure / Select Source ---")
-    source_system = input("Enter Source System: ")
+    source_system = input("Enter Source System: ").strip()
 
     if source_system not in patient_flow.last_applied:
         start_seq = int(input("Enter Starting Sequence Number: "))
         patient_flow.set_start(source_system, start_seq)
+    else:
+        print("Existing source selected.")
 
     print("\nSelect Event Type")
     print("1. Admit")
@@ -147,11 +138,11 @@ def receive_adt_event():
 
     choice = input("Enter choice: ")
 
-    source_seq = int(input("Enter Source Sequence Number: "))
-    patient_ref = input("Enter Patient Reference: ")
+    source_seq = int(input("Enter Source Sequence Number: ").strip())
+    patient_ref = input("Enter Patient Reference: ").strip()
 
     if choice == "1":
-        to_bed_id = input("Enter Destination Bed ID: ")
+        to_bed_id = input("Enter Destination Bed ID: ").strip()
 
         if bed_service.search_bed(to_bed_id) is None:
             print("Destination bed not found!")
@@ -164,7 +155,7 @@ def receive_adt_event():
         )
 
     elif choice == "2":
-        from_bed_id = input("Enter Current Bed ID: ")
+        from_bed_id = input("Enter Current Bed ID: ").strip()
 
         if bed_service.search_bed(from_bed_id) is None:
             print("Current bed not found!")
@@ -178,8 +169,8 @@ def receive_adt_event():
         )
 
     elif choice == "3":
-        from_bed_id = input("Enter Current Bed ID: ")
-        to_bed_id = input("Enter Destination Bed ID: ")
+        from_bed_id = input("Enter Current Bed ID: ").strip()
+        to_bed_id = input("Enter Destination Bed ID: ").strip()
 
         if bed_service.search_bed(from_bed_id) is None:
             print("Source bed not found!")
@@ -223,7 +214,7 @@ def view_event_history():
         )
 
 def view_patient_history():
-    patient_ref = input("Enter Patient Reference: ")
+    patient_ref = input("Enter Patient Reference: ").strip()
     found = False
 
     print("\n--- Patient Event History ---")
@@ -256,7 +247,7 @@ def view_patient_history():
         print("No history found for this patient.")
 
 def check_feed_status():
-    source_system = input("Enter Source System: ")
+    source_system = input("Enter Source System: ").strip()
 
     if source_system not in patient_flow.last_applied:
         print("Source system is not configured!")
