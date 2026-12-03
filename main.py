@@ -5,11 +5,6 @@ from services.patient_flow import PatientFlowService, EventLog
 from services.cleaning_service import CleaningManager
 from models.adt_event import AdmitEvent, DischargeEvent, TransferEvent
 
-
-# ==================================================
-# INITIALIZE SERVICES
-# ==================================================
-
 bed_service = BedService()
 event_log = EventLog()
 
@@ -18,14 +13,10 @@ patient_flow = PatientFlowService(
     log=event_log
 )
 
-# Pass the existing BedService object
 cleaning_manager = CleaningManager(bed_service)
 
 
-# ==================================================
-# BED INVENTORY FUNCTIONS
-# ==================================================
-
+#Bed Inventory Menu 
 
 def add_new_bed():
     print("\n--- Add New Bed ---")
@@ -200,9 +191,7 @@ def bed_inventory_menu():
             print("Invalid choice!")
 
 
-# ==================================================
-# PATIENT FLOW FUNCTIONS
-# ==================================================
+#Patient Menu
 
 def receive_adt_event():
     print("\n--- Configure / Select Source ---")
@@ -287,7 +276,6 @@ def receive_adt_event():
     if event.anomaly:
         print("Anomaly:", event.anomaly)
 
-    # AUTOMATIC CLEANING TASK CREATION AFTER DISCHARGE
     if (
         choice == "2"
         and event.applied
@@ -409,10 +397,7 @@ def patient_flow_menu():
         else:
             print("Invalid choice!")
 
-
-# ==================================================
-# CLEANING MANAGEMENT FUNCTIONS
-# ==================================================
+#Cleaning Menu
 
 def create_cleaning_task():
     print("\n--- Create Cleaning Task ---")
@@ -456,10 +441,7 @@ def cleaning_management_menu():
         else:
             print("Invalid choice!")
 
-
-# ==================================================
-# MAIN MENU
-# ==================================================
+#Main 
 
 def main():
     while True:
