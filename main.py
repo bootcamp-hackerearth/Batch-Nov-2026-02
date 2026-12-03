@@ -26,26 +26,62 @@ cleaning_manager = CleaningManager(bed_service)
 # BED INVENTORY FUNCTIONS
 # ==================================================
 
+
 def add_new_bed():
     print("\n--- Add New Bed ---")
 
-    bed_id = input("Enter Bed ID: ")
-    ward = input("Enter Ward: ")
-    room = input("Enter Room: ")
-    gender_rule = input("Enter Gender Rule (any/male/female): ").lower()
-    isolation_type = input(
-        "Enter Isolation Type (none/contact/droplet/airborne): "
-    ).lower()
+    try:
+        bed_id = input("Enter Bed ID: ").strip()
 
-    bed = Bed(
-        bed_id=bed_id,
-        ward=ward,
-        room=room,
-        gender_rule=gender_rule,
-        isolation_type=isolation_type
-    )
+        if not bed_id:
+            raise ValueError("Bed ID cannot be empty!")
 
-    bed_service.add_bed(bed)
+        if bed_service.search_bed(bed_id):
+            raise ValueError("Bed ID already exists!")
+
+        ward = input("Enter Ward: ").strip()
+
+        if not ward:
+            raise ValueError("Ward cannot be empty!")
+
+        room = input("Enter Room: ").strip()
+
+        if not room:
+            raise ValueError("Room cannot be empty!")
+
+        gender_rule = input(
+            "Enter Gender Rule (any/male/female): "
+        ).strip().lower()
+
+        if not gender_rule:
+            gender_rule = "any"
+
+        if gender_rule not in ["any", "male", "female"]:
+            raise ValueError("Invalid Gender Rule!")
+
+
+        isolation_type = input(
+            "Enter Isolation Type (none/contact/droplet/airborne): "
+        ).strip().lower()
+
+        if not isolation_type:
+            isolation_type = "none"
+
+        if isolation_type not in ["none", "contact", "droplet", "airborne"]:
+            raise ValueError("Invalid Isolation Type!")
+
+        bed = Bed(
+            bed_id=bed_id,
+            ward=ward,
+            room=room,
+            gender_rule=gender_rule,
+            isolation_type=isolation_type
+        )
+
+        bed_service.add_bed(bed)
+
+    except ValueError as error:
+        print("Error:", error)
 
 
 def search_bed():
