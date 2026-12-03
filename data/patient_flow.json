@@ -1,0 +1,61 @@
+{
+    "events": [
+        {
+            "source_system": "HIC",
+            "source_seq": 1,
+            "event_type": "admit",
+            "patient_ref": "hema123",
+            "from_bed_id": null,
+            "to_bed_id": "B101",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 2,
+            "event_type": "admit",
+            "patient_ref": "keerthi123",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 3,
+            "event_type": "discharge",
+            "patient_ref": "keerthi123",
+            "from_bed_id": "B103",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 4,
+            "event_type": "transfer",
+            "patient_ref": "hema123",
+            "from_bed_id": "B101",
+            "to_bed_id": "B106",
+            "applied": true,
+            "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 5,
+            "event_type": "discharge",
+            "patient_ref": "hema123",
+            "from_bed_id": "B106",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null
+        }
+    ],
+    "last_applied": {
+        "HIC": 5
+    },
+    "feed_state": {
+        "HIC": "ok"
+    },
+    "resend_requests": []
+}

@@ -5,9 +5,9 @@
         "room": "B101",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "occupied",
-        "status_since": "2026-12-02T09:04:04.094866+00:00",
-        "current_patient_ref": "hema123"
+        "status": "cleaning",
+        "status_since": "2026-12-03T06:22:03.368111+00:00",
+        "current_patient_ref": null
     },
     {
         "bed_id": "B102",
@@ -36,7 +36,7 @@
         "gender_rule": "female",
         "isolation_type": "",
         "status": "available",
-        "status_since": "2026-12-01T22:08:12.099703",
+        "status_since": "2026-12-03T12:26:03.027511",
         "current_patient_ref": null
     },
     {
@@ -55,8 +55,8 @@
         "room": "R105",
         "gender_rule": "any",
         "isolation_type": "",
-        "status": "available",
-        "status_since": "2026-12-02T06:00:33.261778+00:00",
+        "status": "cleaning",
+        "status_since": "2026-12-03T06:23:43.369703+00:00",
         "current_patient_ref": null
     }
 ]
