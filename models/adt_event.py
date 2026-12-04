@@ -1,3 +1,5 @@
+from datetime import datetime
+
 class AdtEvent:
     def __init__(
         self,
@@ -6,7 +8,8 @@ class AdtEvent:
         event_type,
         patient_ref,
         from_bed_id=None,
-        to_bed_id=None
+        to_bed_id=None,
+        received_at = None
     ):
         self.source_system = source_system
         self.source_seq = source_seq
@@ -16,6 +19,7 @@ class AdtEvent:
         self.to_bed_id = to_bed_id
         self.applied = False
         self.anomaly = None
+        self.received_at = received_at or datetime.now()
 
     def __repr__(self):
         return (
@@ -41,7 +45,11 @@ class AdtEvent:
             "from_bed_id": self.from_bed_id,
             "to_bed_id": self.to_bed_id,
             "applied": self.applied,
-            "anomaly": self.anomaly
+            "anomaly": self.anomaly,
+            "received_at": (
+                self.received_at.isoformat()
+                if self.received_at else None
+            )
         }
 
     @staticmethod
@@ -76,6 +84,10 @@ class AdtEvent:
             raise ValueError(f"Unknown event type: {event_type}")
         event.applied = data.get("applied", False)
         event.anomaly = data.get("anomaly")
+        received_at = data.get("received_at")
+
+        if received_at:
+            event.received_at = datetime.fromisoformat(received_at)
         return event
 
 def find_bed(beds, bed_id):
@@ -105,6 +117,8 @@ class AdmitEvent(AdtEvent):
 
         if bed is None:
             self.anomaly = "Bed not found!"
+        elif any(b.status == "occupied" and b.current_patient_ref == self.patient_ref for b in beds):
+            self.anomaly = "Patient is already admitted to a bed"
         elif bed.status in ("available", "reserved"):
             bed.set_status("occupied",self.patient_ref)
         else:
