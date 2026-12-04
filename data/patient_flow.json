@@ -1,0 +1,169 @@
+{
+    "events": [
+        {
+            "source_system": "HIC",
+            "source_seq": 1,
+            "event_type": "admit",
+            "patient_ref": "hema123",
+            "from_bed_id": null,
+            "to_bed_id": "B101",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event",
+            "received_at": "2026-12-04T09:42:38.255084"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 2,
+            "event_type": "admit",
+            "patient_ref": "keerthi123",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-04T09:42:38.255134"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 3,
+            "event_type": "discharge",
+            "patient_ref": "keerthi123",
+            "from_bed_id": "B103",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-04T09:42:38.255685"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 4,
+            "event_type": "transfer",
+            "patient_ref": "hema123",
+            "from_bed_id": "B101",
+            "to_bed_id": "B106",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-04T09:42:38.255723"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 5,
+            "event_type": "discharge",
+            "patient_ref": "hema123",
+            "from_bed_id": "B106",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-04T09:42:38.255735"
+        },
+        {
+            "source_system": "ECI",
+            "source_seq": 1,
+            "event_type": "admit",
+            "patient_ref": "hema123",
+            "from_bed_id": null,
+            "to_bed_id": "B102",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-04T09:42:38.255741"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 1,
+            "event_type": "admit",
+            "patient_ref": "B001",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-04T09:42:38.255746"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 2,
+            "event_type": "admit",
+            "patient_ref": "P001",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event",
+            "received_at": "2026-12-04T09:42:38.255749"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 3,
+            "event_type": "discharge",
+            "patient_ref": "B001",
+            "from_bed_id": "B103",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-04T09:42:38.255752"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 4,
+            "event_type": "admit",
+            "patient_ref": "Poo1",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event",
+            "received_at": "2026-12-04T09:42:38.255756"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 5,
+            "event_type": "admit",
+            "patient_ref": "P001",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event",
+            "received_at": "2026-12-04T09:42:38.255759"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 6,
+            "event_type": "admit",
+            "patient_ref": "A001",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event",
+            "received_at": "2026-12-03T21:50:56.437166"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 7,
+            "event_type": "admit",
+            "patient_ref": "A000",
+            "from_bed_id": null,
+            "to_bed_id": "B103",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event",
+            "received_at": "2026-12-03T21:56:42.802330"
+        },
+        {
+            "source_system": "EHR",
+            "source_seq": 8,
+            "event_type": "transfer",
+            "patient_ref": "aswin123",
+            "from_bed_id": "B104",
+            "to_bed_id": "B105",
+            "applied": true,
+            "anomaly": "Transfer event without a valid admission",
+            "received_at": "2026-12-04T09:44:35.543548"
+        }
+    ],
+    "last_applied": {
+        "HIC": 5,
+        "ECI": 1,
+        "EHR": 8
+    },
+    "feed_state": {
+        "HIC": "ok",
+        "ECI": "ok",
+        "EHR": "ok"
+    },
+    "resend_requests": []
+}
