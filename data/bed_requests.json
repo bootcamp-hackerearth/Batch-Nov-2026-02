@@ -19,8 +19,44 @@
         "requested_ward": "ICU",
         "gender": "male",
         "requested_at": "2026-12-03T01:59:01",
+        "assigned_bed_id": "B201",
+        "status": "assigned",
+        "priority_score": 110
+    },
+    {
+        "request_id": "REQ003",
+        "patient_ref": "PAT001",
+        "urgency": "high",
+        "needs_isolation": "none",
+        "requested_ward": "ICU",
+        "gender": "male",
+        "requested_at": "2026-12-03T19:27:29",
         "assigned_bed_id": null,
         "status": "pending",
+        "priority_score": 105
+    },
+    {
+        "request_id": "REQ004",
+        "patient_ref": "PAT101",
+        "urgency": "high",
+        "needs_isolation": "none",
+        "requested_ward": "ICU",
+        "gender": "male",
+        "requested_at": "2026-12-03T19:59:05",
+        "assigned_bed_id": "B112",
+        "status": "assigned",
+        "priority_score": 70
+    },
+    {
+        "request_id": "REQ005",
+        "patient_ref": "PAT12",
+        "urgency": "high",
+        "needs_isolation": "none",
+        "requested_ward": "ICU",
+        "gender": "female",
+        "requested_at": "2026-12-04T13:02:09",
+        "assigned_bed_id": "B101",
+        "status": "assigned",
         "priority_score": 70
     }
 ]

@@ -59,10 +59,60 @@
             "to_bed_id": "B102",
             "applied": true,
             "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 6,
+            "event_type": "admit",
+            "patient_ref": "PAT101",
+            "from_bed_id": null,
+            "to_bed_id": "B112",
+            "applied": true,
+            "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 7,
+            "event_type": "admit",
+            "patient_ref": "PAT101",
+            "from_bed_id": null,
+            "to_bed_id": "B112",
+            "applied": true,
+            "anomaly": "Bed not free to make the admit event"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 8,
+            "event_type": "admit",
+            "patient_ref": "PAT101",
+            "from_bed_id": null,
+            "to_bed_id": "B112",
+            "applied": true,
+            "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 9,
+            "event_type": "admit",
+            "patient_ref": "PAT12",
+            "from_bed_id": null,
+            "to_bed_id": "B101",
+            "applied": true,
+            "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 10,
+            "event_type": "discharge",
+            "patient_ref": "PAT12",
+            "from_bed_id": "B101",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null
         }
     ],
     "last_applied": {
-        "HIC": 5,
+        "HIC": 10,
         "ECI": 1
     },
     "feed_state": {
