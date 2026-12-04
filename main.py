@@ -264,9 +264,6 @@ def bed_inventory_menu():
             search_bed()
 
         elif choice == "5":
-            search_bed()
-
-        elif choice == "6":
             bed_id = input("Enter Bed ID: ")
             bed_service.update_bed(bed_id)
 
