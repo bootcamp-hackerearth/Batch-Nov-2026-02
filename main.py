@@ -12,6 +12,9 @@ from services.assignment_service import AssignmentService
 from services.patient_flow import PatientFlowService, EventLog
 from services.cleaning_service import CleaningManager
 from models.adt_event import AdmitEvent, DischargeEvent, TransferEvent
+from exceptions import RequestAssignmentError
+
+
 
 bed_service = BedService()
 event_log = EventLog()
@@ -177,57 +180,59 @@ def request_menu():
         print("0. Back")
 
         choice = input("\nEnter your choice: ")
+        try:
+            if choice == "1":
 
-        if choice == "1":
+                patient_ref = input("Enter Patient Reference: ").strip()
+                requested_ward = input("Enter Required Ward: ").strip().upper()
+                gender = input("Enter Gender (male/female): ").strip().lower()
 
-            patient_ref = input("Enter Patient Reference: ").strip()
-            requested_ward = input("Enter Required Ward: ").strip().upper()
-            gender = input("Enter Gender (male/female): ").strip().lower()
+                needs_isolation = input(
+                    "Enter Isolation (none/contact/droplet/airborne): "
+                ).strip().lower()
 
-            needs_isolation = input(
-                "Enter Isolation (none/contact/droplet/airborne): "
-            ).strip().lower()
+                urgency = input(
+                    "Enter Urgency (low/medium/high/critical): "
+                ).strip().lower()
 
-            urgency = input(
-                "Enter Urgency (low/medium/high/critical): "
-            ).strip().lower()
+                request_service.add_request(
+                    patient_ref,
+                            urgency,
+                            needs_isolation,
+                            requested_ward,
+                            gender
+                )
 
-            request_service.add_request(
-                 patient_ref,
-                        urgency,
-                        needs_isolation,
-                        requested_ward,
-                        gender
-            )
+            elif choice == "2":
+                request_service.view_all_requests()
 
-        elif choice == "2":
-            request_service.view_all_requests()
+            elif choice == "3":
+                request_service.update_priority_scores()
 
-        elif choice == "3":
-            request_service.update_priority_scores()
+            elif choice == "4":
+                request_service.view_priority_queue()
 
-        elif choice == "4":
-            request_service.view_priority_queue()
+            elif choice == "5":
+                request_id = input("Enter Request ID: ").strip().upper()
+                assignment_service.view_compatible_beds(request_id)
 
-        elif choice == "5":
-            request_id = input("Enter Request ID: ").strip().upper()
-            assignment_service.view_compatible_beds(request_id)
+            elif choice == "6":
+                request_id = input("Enter Request ID: ").strip().upper()
+                assignment_service.assign_bed_to_request(request_id)
 
-        elif choice == "6":
-            request_id = input("Enter Request ID: ").strip().upper()
-            assignment_service.assign_bed_to_request(request_id)
+            elif choice == "7":
+                assignment_service.assign_next_request()
 
-        elif choice == "7":
-            assignment_service.assign_next_request()
+            elif choice == "8":
+                assignment_service.view_assignment_history()
 
-        elif choice == "8":
-            assignment_service.view_assignment_history()
+            elif choice == "0":
+                break
 
-        elif choice == "0":
-            break
-
-        else:
-            print("Invalid choice. Try again.")
+            else:
+                print("Invalid choice. Try again.")
+        except (ValueError, RequestAssignmentError) as error:
+            print(f"\nError: {error}")
 
 
 

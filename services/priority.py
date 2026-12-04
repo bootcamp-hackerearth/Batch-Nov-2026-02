@@ -8,9 +8,10 @@ URGENCY_SCORES = {
 }
 
 def calculate_priority(request):
-    urgency=request.urgency.lower()
-    
-    urgency_score=URGENCY_SCORES[urgency]
+    if isinstance(request.urgency, int):
+        urgency_score = request.urgency * 10
+    else:
+        urgency_score = URGENCY_SCORES[request.urgency.lower()]
 
     requested_at=datetime.fromisoformat(request.requested_at)
 
@@ -22,7 +23,7 @@ def calculate_priority(request):
         waiting_duration.total_seconds() / 60
     )
 
-    waiting_score=min(40,waiting_minutes//15)
+    waiting_score=min(40,waiting_minutes//30)
 
     priority_score=urgency_score+ waiting_score
 

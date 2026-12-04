@@ -4,7 +4,12 @@ from .priority_queue import sort_requests_by_priority
 from .priority import calculate_priority
 from models.bed_assignment import BedAssignment
 from storage.json_storage import load_data, save_data
-
+from exceptions import (
+    RequestNotFoundError,
+    InvalidRequestStateError,
+    NoCompatibleBedError,
+    BedAssignmentFailedError,
+)
 class AssignmentService:
 
     def __init__(self, bed_service, request_service):
@@ -67,18 +72,15 @@ class AssignmentService:
         )
 
         if request is None:
-            print("\nRequest not found.")
-            return
+            raise RequestNotFoundError(request_id)
 
         if request.status != "pending":
-            print("\nOnly pending requests can be checked.")
-            return
+            raise InvalidRequestStateError(request_id, request.status)
 
         compatible_beds = self.find_compatible_beds(request)
 
         if not compatible_beds:
-            print("\nNo compatible beds available.")
-            return
+            raise NoCompatibleBedError(request_id)
 
         print("\n========== COMPATIBLE BEDS ==========")
 
@@ -107,8 +109,7 @@ class AssignmentService:
             return
 
         if request.status != "pending":
-            print("\nRequest is not pending.")
-            return
+            raise BedAssignmentFailedError(selected_bed.bed_id)
 
         
         
