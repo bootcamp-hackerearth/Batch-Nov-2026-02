@@ -4,5 +4,11 @@
         "request_id": "REQ005",
         "bed_id": "B101",
         "assigned_at": "2026-12-04T13:03:42"
+    },
+    {
+        "assignment_id": "ASN002",
+        "request_id": "REQ003",
+        "bed_id": "B112",
+        "assigned_at": "2026-12-04T20:30:29"
     }
 ]

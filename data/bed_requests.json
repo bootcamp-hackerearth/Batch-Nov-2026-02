@@ -31,9 +31,9 @@
         "requested_ward": "ICU",
         "gender": "male",
         "requested_at": "2026-12-03T19:27:29",
-        "assigned_bed_id": null,
-        "status": "pending",
-        "priority_score": 105
+        "assigned_bed_id": "B112",
+        "status": "assigned",
+        "priority_score": 110
     },
     {
         "request_id": "REQ004",
@@ -58,5 +58,17 @@
         "assigned_bed_id": "B101",
         "status": "assigned",
         "priority_score": 70
+    },
+    {
+        "request_id": "REQ006",
+        "patient_ref": "PAT11",
+        "urgency": "critical",
+        "needs_isolation": "contact",
+        "requested_ward": "ICU",
+        "gender": "any",
+        "requested_at": "2026-12-04T20:24:59",
+        "assigned_bed_id": null,
+        "status": "pending",
+        "priority_score": 100
     }
 ]

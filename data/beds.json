@@ -1,8 +1,6 @@
 [
     {
         "bed_id": "B101",
-        "ward": "ICU",
-        "room": "R101",
         "ward": "General",
         "room": "B101",
         "gender_rule": "any",
@@ -71,15 +69,14 @@
         "status_since": "2026-12-03T09:53:17.375120+00:00",
         "current_patient_ref": null
     },
-
     {
         "bed_id": "B112",
         "ward": "ICU",
         "room": "R112",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "available",
-        "status_since": "2026-12-04T13:09:34.363944",
+        "status": "reserved",
+        "status_since": "2026-12-04T20:30:29.190562",
         "current_patient_ref": null
     }
 ]
