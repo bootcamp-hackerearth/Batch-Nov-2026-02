@@ -2,17 +2,6 @@
 from models.cleaning_task import CleaningTask
 import json
 from pathlib import Path
-
-
-class CleaningManager:
-
-    def __init__(self, bed_service):
-        self.bed_service = bed_service
-        self.beds = bed_service.beds
-        self.tasks = []
-        self.next_task_id = 1
-
-
 class CleaningManager:
 
     def __init__(self, bed_service):
@@ -28,8 +17,6 @@ class CleaningManager:
 
         self.next_task_id = 1
         self.load_tasks()
-
-    # LOAD TASKS FROM JSON
     def load_tasks(self):
 
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
@@ -49,8 +36,6 @@ class CleaningManager:
             self.next_task_id = max(
                 task.task_id for task in self.tasks
             ) + 1
-
-    # SAVE TASKS TO JSON
     def save_tasks(self):
 
         data = [
@@ -64,6 +49,7 @@ class CleaningManager:
     def find_bed(self, bed_id):
         return self.bed_service.search_bed(bed_id)
 
+    
     def create_task(self, bed_id, patient_ref=None):
 
         bed = self.find_bed(bed_id)
@@ -82,10 +68,14 @@ class CleaningManager:
         self.tasks.append(task)
         self.next_task_id += 1
 
+        # Save the newly created task to JSON
+        self.save_tasks()
+
         print("Cleaning task created successfully.")
         print("Task ID:", task.task_id)
         print("Bed ID:", task.bed_id)
         print("Due At:", task.due_at)
+
 
     def complete_task(self, task_id):
 
@@ -114,6 +104,7 @@ class CleaningManager:
 
                 if bed.status == "available":
                     task.complete()
+                    self.save_tasks()
                     print("Cleaning completed successfully.")
                     print("Completed At:", task.completed_at)
 

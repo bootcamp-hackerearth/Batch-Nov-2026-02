@@ -46,43 +46,55 @@ class BedService:
         return None
 
     
+        
     def update_bed_status(self, bed_id, new_status, patient_ref=None):
 
         valid_statuses = [
             "available", "occupied", "reserved", "cleaning", "blocked"
         ]
+
         if new_status not in valid_statuses:
             print("Invalid bed status!")
             return
+
         bed = self.search_bed(bed_id)
+
         if bed is None:
             print("Bed not found!")
             return
+
         old_status = bed.status
+
         allowed_transitions = {
-            "available": ["reserved", "blocked"],
+            "available": ["reserved", "occupied", "blocked"],
             "reserved": ["occupied", "available", "blocked"],
             "occupied": ["cleaning"],
-            "cleaning": ["available", "blocked"],
+             "cleaning": ["available", "blocked"],
             "blocked": ["available"]
         }
+
         if new_status not in allowed_transitions.get(old_status, []):
             print(f"Cannot change status from {old_status} to {new_status}")
             return
-        if new_status == "occupied" and not patient_ref:
-            print("Patient reference is required for an occupied bed!")
+        if new_status in ("reserved", "occupied") and not patient_ref:
+            print("Patient reference is required!")
             return
+
         bed.status = new_status
-        if new_status == "occupied":
+        if new_status in ("reserved", "occupied"):
             bed.current_patient_ref = patient_ref
         else:
             bed.current_patient_ref = None
+
         bed.status_since = datetime.now().isoformat()
+
         self.save_beds()
+
         print(f"Bed {bed_id} status updated successfully!")
         print(f"Old Status: {old_status}")
         print(f"New Status: {new_status}")
         print(f"Current Patient Ref: {bed.current_patient_ref}")
+
     
     def filter_bed_by_ward(self,ward):
         filtered_beds=[bed for bed in self.beds if bed.ward.lower()==ward.lower()]

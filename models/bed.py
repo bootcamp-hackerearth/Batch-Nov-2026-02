@@ -33,13 +33,12 @@ class Bed:
         self.current_patient_ref = current_patient_ref
 
     def set_status(self, status, patient_ref=None):
-
         if status not in self.STATUSES:
-            raise ValueError(f"Unknown bed status: {status}")
+            raise ValueError(f"Invalid bed status: {status}")
 
         self.status = status
 
-        if status == "occupied":
+        if status in ("occupied", "reserved"):
             self.current_patient_ref = patient_ref
         else:
             self.current_patient_ref = None

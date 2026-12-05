@@ -1,7 +1,4 @@
-
 from datetime import datetime, timedelta, timezone
-
-
 class CleaningTask:
 
     def __init__(
@@ -15,37 +12,66 @@ class CleaningTask:
         self.task_id = task_id
         self.bed_id = bed_id
 
-        self.created_at = (
-            datetime.fromisoformat(created_at)
-            if isinstance(created_at, str)
-            else created_at or datetime.now(timezone.utc)
-        )
+        # Record the task creation time in UTC
+        if created_at is None:
+            self.created_at = datetime.now(timezone.utc)
+        else:
+            self.created_at = self._parse_datetime(created_at)
 
-        self.due_at = (
-            datetime.fromisoformat(due_at)
-            if isinstance(due_at, str)
-            else due_at or self.created_at + timedelta(minutes=60)
-        )
+        if due_at is None:
+            self.due_at = self.created_at + timedelta(minutes=60)
+        else:
+            self.due_at = self._parse_datetime(due_at)
 
-        self.completed_at = (
-            datetime.fromisoformat(completed_at)
-            if isinstance(completed_at, str)
-            else completed_at
-        )
+        if completed_at is None:
+            self.completed_at = None
+        else:
+            self.completed_at = self._parse_datetime(completed_at)
+
+    @staticmethod
+    def _parse_datetime(value):
+        """
+        Convert an ISO datetime string into a timezone-aware datetime.
+        """
+        if isinstance(value, datetime):
+            parsed = value
+        else:
+            parsed = datetime.fromisoformat(value)
+
+        # Treat old timestamps without timezone as UTC
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+
+        return parsed.astimezone(timezone.utc)
 
     def complete(self):
-        self.completed_at = datetime.now(timezone.utc)
+        """
+        Mark the cleaning task as completed.
+        """
+        if self.completed_at is None:
+            self.completed_at = datetime.now(timezone.utc)
 
     def is_completed(self):
+        """
+        Check whether cleaning is completed.
+        """
         return self.completed_at is not None
 
     def is_overdue(self):
-        return (
-            not self.is_completed()
-            and datetime.now(timezone.utc) > self.due_at
-        )
+        """
+        Check whether the task passed its deadline
+        without being completed.
+        """
+        if self.is_completed():
+            return False
+
+        return datetime.now(timezone.utc) > self.due_at
 
     def to_dict(self):
+        """
+        Convert the cleaning task into a dictionary
+        for JSON storage.
+        """
         return {
             "task_id": self.task_id,
             "bed_id": self.bed_id,
@@ -53,17 +79,20 @@ class CleaningTask:
             "due_at": self.due_at.isoformat(),
             "completed_at": (
                 self.completed_at.isoformat()
-                if self.completed_at else None
+                if self.completed_at is not None
+                else None
             )
         }
 
     @classmethod
     def from_dict(cls, data):
+        """
+        Reconstruct a CleaningTask object from JSON data.
+        """
         return cls(
             task_id=data["task_id"],
             bed_id=data["bed_id"],
-            created_at=data["created_at"],
-            due_at=data["due_at"],
+            created_at=data.get("created_at"),
+            due_at=data.get("due_at"),
             completed_at=data.get("completed_at")
         )
-

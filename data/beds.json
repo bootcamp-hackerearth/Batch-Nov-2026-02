@@ -1,12 +1,12 @@
 [
     {
         "bed_id": "B101",
-        "ward": "General",
-        "room": "B101",
+        "ward": "ICU",
+        "room": "R101",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "cleaning",
-        "status_since": "2026-12-03T06:22:03.368111+00:00",
+        "status": "available",
+        "status_since": "2026-12-05T15:50:16.708686",
         "current_patient_ref": null
     },
     {
@@ -15,68 +15,18 @@
         "room": "R102",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "occupied",
-        "status_since": "2026-12-03T08:55:42.867860+00:00",
-        "current_patient_ref": "hema123"
-    },
-    {
-        "bed_id": "B104",
-        "ward": "ICU",
-        "room": "R104",
-        "gender_rule": "female",
-        "isolation_type": "contact",
-        "status": "occupied",
-        "status_since": "2026-11-29T18:59:06.908458",
+        "status": "available",
+        "status_since": "2026-12-05T10:07:15.535525+00:00",
         "current_patient_ref": null
     },
     {
         "bed_id": "B103",
-        "ward": "ICU",
+        "ward": "General",
         "room": "R103",
-        "gender_rule": "female",
-        "isolation_type": "",
-        "status": "cleaning",
-        "status_since": "2026-12-03T14:15:12.835406+00:00",
-        "current_patient_ref": null
-    },
-    {
-        "bed_id": "B105",
-        "ward": "ICU",
-        "room": "R105",
-        "gender_rule": "female",
-        "isolation_type": "",
-        "status": "available",
-        "status_since": "2026-12-02T04:57:11.683090+00:00",
-        "current_patient_ref": null
-    },
-    {
-        "bed_id": "B106",
-        "ward": "ICU",
-        "room": "R105",
-        "gender_rule": "any",
-        "isolation_type": "",
-        "status": "cleaning",
-        "status_since": "2026-12-03T06:23:43.369703+00:00",
-        "current_patient_ref": null
-    },
-    {
-        "bed_id": "B110",
-        "ward": "ICU",
-        "room": "R110",
-        "gender_rule": "",
-        "isolation_type": "",
-        "status": "available",
-        "status_since": "2026-12-03T09:53:17.375120+00:00",
-        "current_patient_ref": null
-    },
-    {
-        "bed_id": "B112",
-        "ward": "ICU",
-        "room": "R112",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "reserved",
-        "status_since": "2026-12-04T20:30:29.190562",
-        "current_patient_ref": null
+        "status": "occupied",
+        "status_since": "2026-12-05T10:15:06.968884+00:00",
+        "current_patient_ref": "PAT3"
     }
 ]
