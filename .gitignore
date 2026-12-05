@@ -1,5 +1,3 @@
 __pycache__/
 *.pyc
-compatibility.py
-priority.py
-priority_queue.py
+.coverage
