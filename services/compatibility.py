@@ -1,6 +1,11 @@
 
 
-
+ISOLATION_LEVELS = {
+    "none": 0,
+    "contact": 1,
+    "droplet": 2,
+    "airborne": 3,
+}
 
 
 def check_gender_compatibility(bed,request):
@@ -22,7 +27,10 @@ def check_isolation_compatibility(bed,request):
     bed_isolation=bed.isolation_type.strip().lower()
     required_isolation=request.needs_isolation.strip().lower()
 
-    return bed_isolation==required_isolation
+    if bed_isolation not in ISOLATION_LEVELS or required_isolation not in ISOLATION_LEVELS:
+        return False
+
+    return ISOLATION_LEVELS[bed_isolation] >= ISOLATION_LEVELS[required_isolation]
 
 
 def is_bed_compatible(bed,request):
