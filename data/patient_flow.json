@@ -89,10 +89,20 @@
             "to_bed_id": "B112",
             "applied": true,
             "anomaly": null
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 9,
+            "event_type": "admit",
+            "patient_ref": "PAT115",
+            "from_bed_id": null,
+            "to_bed_id": "B213",
+            "applied": true,
+            "anomaly": null
         }
     ],
     "last_applied": {
-        "HIC": 8,
+        "HIC": 9,
         "ECI": 1
     },
     "feed_state": {
