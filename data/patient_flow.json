@@ -164,10 +164,76 @@
             "applied": true,
             "anomaly": null,
             "received_at": "2026-12-05T15:46:01.355676"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 16,
+            "event_type": "admit",
+            "patient_ref": "PAT123",
+            "from_bed_id": null,
+            "to_bed_id": "B123",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-05T19:20:30.259020"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 17,
+            "event_type": "admit",
+            "patient_ref": "PAT22",
+            "from_bed_id": null,
+            "to_bed_id": "B101",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-05T19:37:57.421638"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 18,
+            "event_type": "admit",
+            "patient_ref": "PAT20",
+            "from_bed_id": null,
+            "to_bed_id": "B102",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-05T20:11:35.643990"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 19,
+            "event_type": "admit",
+            "patient_ref": "PAT23",
+            "from_bed_id": null,
+            "to_bed_id": "B150",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-05T21:40:43.545029"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 20,
+            "event_type": "discharge",
+            "patient_ref": "PAT23",
+            "from_bed_id": "B150",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-05T21:41:17.430257"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 21,
+            "event_type": "admit",
+            "patient_ref": "PAT9",
+            "from_bed_id": null,
+            "to_bed_id": "B150",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-05T21:56:56.487180"
         }
     ],
     "last_applied": {
-        "HIC": 15
+        "HIC": 21
     },
     "feed_state": {
         "HIC": "ok"

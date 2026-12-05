@@ -52,5 +52,41 @@
         "request_id": "REQ014",
         "bed_id": "B101",
         "assigned_at": "2026-12-05T15:38:47"
+    },
+    {
+        "assignment_id": "ASN010",
+        "request_id": "REQ016",
+        "bed_id": "B123",
+        "assigned_at": "2026-12-05T19:16:49"
+    },
+    {
+        "assignment_id": "ASN011",
+        "request_id": "REQ007",
+        "bed_id": "B101",
+        "assigned_at": "2026-12-05T19:36:45"
+    },
+    {
+        "assignment_id": "ASN012",
+        "request_id": "REQ017",
+        "bed_id": "B102",
+        "assigned_at": "2026-12-05T20:11:10"
+    },
+    {
+        "assignment_id": "ASN013",
+        "request_id": "REQ015",
+        "bed_id": "B103",
+        "assigned_at": "2026-12-05T21:13:51"
+    },
+    {
+        "assignment_id": "ASN014",
+        "request_id": "REQ018",
+        "bed_id": "B150",
+        "assigned_at": "2026-12-05T21:15:57"
+    },
+    {
+        "assignment_id": "ASN015",
+        "request_id": "REQ019",
+        "bed_id": "B150",
+        "assigned_at": "2026-12-05T21:56:21"
     }
 ]

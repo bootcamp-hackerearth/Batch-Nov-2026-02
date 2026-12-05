@@ -47,6 +47,7 @@ class BedService:
 
     
         
+    
     def update_bed_status(self, bed_id, new_status, patient_ref=None):
 
         valid_statuses = [
@@ -55,13 +56,13 @@ class BedService:
 
         if new_status not in valid_statuses:
             print("Invalid bed status!")
-            return
+            return False
 
         bed = self.search_bed(bed_id)
 
         if bed is None:
             print("Bed not found!")
-            return
+            return False
 
         old_status = bed.status
 
@@ -69,18 +70,20 @@ class BedService:
             "available": ["reserved", "occupied", "blocked"],
             "reserved": ["occupied", "available", "blocked"],
             "occupied": ["cleaning"],
-             "cleaning": ["available", "blocked"],
+            "cleaning": ["available", "blocked"],
             "blocked": ["available"]
         }
 
         if new_status not in allowed_transitions.get(old_status, []):
             print(f"Cannot change status from {old_status} to {new_status}")
-            return
+            return False
+
         if new_status in ("reserved", "occupied") and not patient_ref:
             print("Patient reference is required!")
-            return
+            return False
 
         bed.status = new_status
+
         if new_status in ("reserved", "occupied"):
             bed.current_patient_ref = patient_ref
         else:
@@ -94,6 +97,9 @@ class BedService:
         print(f"Old Status: {old_status}")
         print(f"New Status: {new_status}")
         print(f"Current Patient Ref: {bed.current_patient_ref}")
+
+        return True
+
 
     
     def filter_bed_by_ward(self,ward):

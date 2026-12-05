@@ -41,17 +41,21 @@ def read_required(prompt):
 bed_service = BedService()
 event_log = EventLog()
 request_service = RequestService()
+
 assignment_service = AssignmentService(
     bed_service,
     request_service
 )
 
-patient_flow = PatientFlowService(
-    beds=bed_service.beds,
-    log=event_log
-)
-
 cleaning_manager = CleaningManager(bed_service)
+
+# PatientFlowService uses the same BedService and CleaningManager
+# so it can save bed changes and create cleaning tasks after ADT events.
+patient_flow = PatientFlowService(
+    bed_service=bed_service,
+    log=event_log,
+    cleaning_manager=cleaning_manager
+)
 
 adt_monitor = ADTFeedMonitor(timeout_minutes=10)
 adt_monitor.load_from_events(event_log)
@@ -401,35 +405,18 @@ def receive_adt_event():
             to_bed_id
         )
 
-    if choice in ("1", "3"):
-        allowed = adt_monitor.check_assignment_allowed(source_system)
-
-        if not allowed:
-            return
-
+    # Stale-feed confirmation is handled by the bed-assignment workflow,
+    # not while receiving ADT events.
     result = patient_flow.handle(event)
 
     if not result.startswith("ignored"):
         adt_monitor.record_event(event)
-
-    bed_service.save_beds()
 
     if event.anomaly:
         print("\nEvent Result: processed with anomaly")
         print("Anomaly:", event.anomaly)
     else:
         print("\nEvent Result:", result)
-
-    if (
-        choice in ("2", "3")
-        and event.applied
-        and not event.anomaly
-    ):
-        cleaned_bed = bed_service.search_bed(event.from_bed_id)
-
-        if cleaned_bed and cleaned_bed.status == "cleaning":
-            print("\nCreating Cleaning Task...")
-            cleaning_manager.create_task(cleaned_bed.bed_id)
 
 
 def view_event_history():

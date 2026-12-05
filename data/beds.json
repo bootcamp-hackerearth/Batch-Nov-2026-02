@@ -5,9 +5,9 @@
         "room": "R101",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "available",
-        "status_since": "2026-12-05T15:50:16.708686",
-        "current_patient_ref": null
+        "status": "reserved",
+        "status_since": "2026-12-05T19:36:45.079007",
+        "current_patient_ref": "PAT22"
     },
     {
         "bed_id": "B102",
@@ -15,9 +15,9 @@
         "room": "R102",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "available",
-        "status_since": "2026-12-05T10:07:15.535525+00:00",
-        "current_patient_ref": null
+        "status": "occupied",
+        "status_since": "2026-12-05T16:07:50.136126+00:00",
+        "current_patient_ref": "PAT20"
     },
     {
         "bed_id": "B103",
@@ -25,8 +25,48 @@
         "room": "R103",
         "gender_rule": "any",
         "isolation_type": "none",
+        "status": "reserved",
+        "status_since": "2026-12-05T21:13:51.874469",
+        "current_patient_ref": "PAT12"
+    },
+    {
+        "bed_id": "B123",
+        "ward": "General",
+        "room": "R123",
+        "gender_rule": "any",
+        "isolation_type": "none",
+        "status": "reserved",
+        "status_since": "2026-12-05T19:16:49.672766",
+        "current_patient_ref": "PAT123"
+    },
+    {
+        "bed_id": "B150",
+        "ward": "ICU",
+        "room": "R150",
+        "gender_rule": "any",
+        "isolation_type": "none",
         "status": "occupied",
-        "status_since": "2026-12-05T10:15:06.968884+00:00",
-        "current_patient_ref": "PAT3"
+        "status_since": "2026-12-05T16:26:56.487180+00:00",
+        "current_patient_ref": "PAT9"
+    },
+    {
+        "bed_id": "B111",
+        "ward": "ICU",
+        "room": "R111",
+        "gender_rule": "female",
+        "isolation_type": "none",
+        "status": "available",
+        "status_since": "2026-12-05T15:44:59.773218+00:00",
+        "current_patient_ref": null
+    },
+    {
+        "bed_id": "B222",
+        "ward": "General",
+        "room": "R222",
+        "gender_rule": "any",
+        "isolation_type": "none",
+        "status": "available",
+        "status_since": "2026-12-05T16:20:57.616304+00:00",
+        "current_patient_ref": null
     }
 ]
