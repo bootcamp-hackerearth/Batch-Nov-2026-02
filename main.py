@@ -641,9 +641,9 @@ def main():
     while True:
         print("\n========== HOSPITAL MANAGEMENT SYSTEM ==========")
         print("1. Bed Inventory Management")
-        print("2. Patient Flow Management")
-        print("3. Cleaning Management")
-        print("4. Bed Request & Assignment Management")
+        print("2. Bed Request & Assignment Management")
+        print("3. Patient Flow Management")
+        print("4. Cleaning Management")
         print("5. Ward Occupancy")
         print("6. Ward Forecasting")
         print("0. Exit")
@@ -654,13 +654,13 @@ def main():
             bed_inventory_menu()
 
         elif choice == "2":
-            patient_flow_menu()
+           request_menu() 
 
         elif choice == "3":
-            cleaning_management_menu()
+            patient_flow_menu() 
 
         elif choice == "4":
-            request_menu()
+            cleaning_management_menu()
 
         elif choice == "5":
             ward_occupancy_menu()
