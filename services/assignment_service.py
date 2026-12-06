@@ -126,7 +126,8 @@ class AssignmentService:
         
         self.bed_service.update_bed_status(
             selected_bed.bed_id,
-            "reserved"
+            "reserved",
+            request.patient_ref
         )
 
        
@@ -204,3 +205,4 @@ class AssignmentService:
             print(f"Bed ID        : {item.bed_id}")
 
             print(f"Assigned At   : {item.assigned_at}")
+

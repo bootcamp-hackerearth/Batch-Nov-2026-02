@@ -1,3 +1,4 @@
+
 from models.bed_request import BedRequest
 from storage.json_storage import load_data, save_data
 from .priority import calculate_priority
@@ -134,3 +135,4 @@ class RequestService:
             print(f"Isolation  : {request.needs_isolation}")
             print(f"Urgency    : {request.urgency}")
             print(f"Status     : {request.status}")   
+

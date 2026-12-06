@@ -134,3 +134,4 @@ class BedRequest:
             f"Status: {self.status},"
             f"Priority Score: {self.priority_score}"
         )
+

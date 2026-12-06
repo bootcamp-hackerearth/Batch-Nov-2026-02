@@ -4,110 +4,96 @@
             "source_system": "HIC",
             "source_seq": 1,
             "event_type": "admit",
-            "patient_ref": "hema123",
+            "patient_ref": "PAT123",
             "from_bed_id": null,
-            "to_bed_id": "B101",
+            "to_bed_id": "B300",
             "applied": true,
-            "anomaly": "Bed not free to make the admit event"
+            "anomaly": null,
+            "received_at": "2026-12-05T23:04:49.392484"
         },
         {
             "source_system": "HIC",
             "source_seq": 2,
             "event_type": "admit",
-            "patient_ref": "keerthi123",
+            "patient_ref": "hema123",
             "from_bed_id": null,
-            "to_bed_id": "B103",
+            "to_bed_id": "B102",
             "applied": true,
-            "anomaly": null
+            "anomaly": "Patient is already admitted to a bed",
+            "received_at": "2026-12-06T08:32:58.044559"
         },
         {
             "source_system": "HIC",
             "source_seq": 3,
             "event_type": "discharge",
-            "patient_ref": "keerthi123",
-            "from_bed_id": "B103",
+            "patient_ref": "hema123",
+            "from_bed_id": "B102",
             "to_bed_id": null,
             "applied": true,
-            "anomaly": null
+            "anomaly": null,
+            "received_at": "2026-12-06T08:33:38.813932"
         },
         {
             "source_system": "HIC",
             "source_seq": 4,
-            "event_type": "transfer",
-            "patient_ref": "hema123",
-            "from_bed_id": "B101",
-            "to_bed_id": "B106",
+            "event_type": "admit",
+            "patient_ref": "PAT4",
+            "from_bed_id": null,
+            "to_bed_id": "B110",
             "applied": true,
-            "anomaly": null
+            "anomaly": null,
+            "received_at": "2026-12-06T15:27:09.830051"
         },
         {
             "source_system": "HIC",
             "source_seq": 5,
             "event_type": "discharge",
-            "patient_ref": "hema123",
-            "from_bed_id": "B106",
+            "patient_ref": "PAT4",
+            "from_bed_id": "B110",
             "to_bed_id": null,
             "applied": true,
-            "anomaly": null
-        },
-        {
-            "source_system": "ECI",
-            "source_seq": 1,
-            "event_type": "admit",
-            "patient_ref": "hema123",
-            "from_bed_id": null,
-            "to_bed_id": "B102",
-            "applied": true,
-            "anomaly": null
+            "anomaly": null,
+            "received_at": "2026-12-06T15:28:06.703494"
         },
         {
             "source_system": "HIC",
             "source_seq": 6,
             "event_type": "admit",
-            "patient_ref": "PAT101",
+            "patient_ref": "PAT14",
             "from_bed_id": null,
-            "to_bed_id": "B112",
+            "to_bed_id": "B110",
             "applied": true,
-            "anomaly": null
+            "anomaly": null,
+            "received_at": "2026-12-06T18:18:44.051292"
         },
         {
             "source_system": "HIC",
             "source_seq": 7,
-            "event_type": "admit",
-            "patient_ref": "PAT101",
-            "from_bed_id": null,
-            "to_bed_id": "B112",
+            "event_type": "discharge",
+            "patient_ref": "PAT14",
+            "from_bed_id": "B110",
+            "to_bed_id": null,
             "applied": true,
-            "anomaly": "Bed not free to make the admit event"
+            "anomaly": null,
+            "received_at": "2026-12-06T18:24:58.532756"
         },
         {
             "source_system": "HIC",
             "source_seq": 8,
-            "event_type": "admit",
-            "patient_ref": "PAT101",
-            "from_bed_id": null,
-            "to_bed_id": "B112",
+            "event_type": "discharge",
+            "patient_ref": "PAT123",
+            "from_bed_id": "B300",
+            "to_bed_id": null,
             "applied": true,
-            "anomaly": null
-        },
-        {
-            "source_system": "HIC",
-            "source_seq": 9,
-            "event_type": "admit",
-            "patient_ref": "PAT115",
-            "from_bed_id": null,
-            "to_bed_id": "B213",
-            "applied": true,
-            "anomaly": null
+            "anomaly": null,
+            "received_at": "2026-12-06T18:50:00.525947"
         }
     ],
     "last_applied": {
-        "HIC": 9,
-        "ECI": 1
+        "HIC": 8
     },
     "feed_state": {
-        "HIC": "ok",
-        "ECI": "ok"
+        "HIC": "ok"
     },
     "resend_requests": []
 }

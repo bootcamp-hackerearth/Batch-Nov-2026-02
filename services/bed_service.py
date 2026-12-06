@@ -37,7 +37,7 @@ class BedService:
             print("No beds available.")
             return
         for bed in self.beds:
-            print(f"Bed ID: {bed.bed_id}, Ward: {bed.ward}, Room: {bed.room}, Gender Rule:{bed.gender_rule} Status: {bed.status}")
+            print(f"Bed ID: {bed.bed_id}, Ward: {bed.ward}, Room: {bed.room}, Gender Rule:{bed.gender_rule} Status: {bed.status} Current Patient Ref: {bed.current_patient_ref} Isolation Type: {bed.isolation_type} Status Since: {bed.status_since}")
     
     def search_bed(self, bed_id):
         for bed in self.beds:

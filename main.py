@@ -1,19 +1,41 @@
-from dbm import error
-
-
+import json
+from pathlib import Path
 from models.bed import Bed
 from services.bed_service import BedService
-from services.request_service import RequestService
-from services.bed_service import BedService
-from services.request_service import RequestService
-from services.assignment_service import AssignmentService
-
-
 from services.patient_flow import PatientFlowService, EventLog
 from services.cleaning_service import CleaningManager
+from services.request_service import RequestService
+from services.assignment_service import AssignmentService
 from models.adt_event import AdmitEvent, DischargeEvent, TransferEvent
-from exceptions import RequestAssignmentError
 
+from exceptions import RequestAssignmentError
+from services.adt_feed_monitor import ADTFeedMonitor
+from services.ward_occupancy import WardOccupancy
+from services.forecast_service import WardForecasting
+
+def load_historical_data():
+    file_path = (
+        Path(__file__).resolve().parent
+        / "data"
+        / "historical_data.json"
+    )
+
+    with open(file_path, "r") as file:
+        data = json.load(file)
+
+    if isinstance(data, dict):
+        return data.get("events", [])
+
+    return data
+
+def read_required(prompt):
+    while True:
+        value = input(prompt).strip()
+
+        if value:
+            return value
+
+        print("This field is required.")
 
 
 bed_service = BedService()
@@ -30,6 +52,18 @@ patient_flow = PatientFlowService(
 )
 
 cleaning_manager = CleaningManager(bed_service)
+
+adt_monitor = ADTFeedMonitor(timeout_minutes=10)
+adt_monitor.load_from_events(event_log)
+
+occupancy = WardOccupancy(bed_service.beds)
+
+historical_events = load_historical_data()
+
+forecasting = WardForecasting(
+    bed_service.beds,
+    historical_events
+)
 
 
 #Bed Inventory Menu 
@@ -260,7 +294,9 @@ def bed_inventory_menu():
 
         elif choice == "3":
             bed_service.view_available_beds()
+
         elif choice=="4":
+
             search_bed()
 
         elif choice == "5":
@@ -287,7 +323,7 @@ def bed_inventory_menu():
 
 def receive_adt_event():
     print("\n--- Configure / Select Source ---")
-    source_system = input("Enter Source System: ").strip()
+    source_system = read_required("Enter Source System: ")
 
     if source_system not in patient_flow.last_applied:
         start_seq = int(input("Enter Starting Sequence Number: "))
@@ -303,11 +339,22 @@ def receive_adt_event():
 
     choice = input("Enter choice: ")
 
+    if choice not in ("1", "2", "3"):
+        print("Invalid event type!")
+        return
+
+    last_applied = patient_flow.last_applied.get(source_system)
+
+    if last_applied is not None:
+        print("Last Applied Sequence:", last_applied)
+        print("Next Expected Sequence:", last_applied + 1)
+
     source_seq = int(input("Enter Source Sequence Number: ").strip())
-    patient_ref = input("Enter Patient Reference: ").strip()
+
+    patient_ref = read_required("Enter Patient Reference: ")
 
     if choice == "1":
-        to_bed_id = input("Enter Destination Bed ID: ").strip()
+        to_bed_id = read_required("Enter Destination Bed ID: ")
 
         if bed_service.search_bed(to_bed_id) is None:
             print("Destination bed not found!")
@@ -321,7 +368,7 @@ def receive_adt_event():
         )
 
     elif choice == "2":
-        from_bed_id = input("Enter Current Bed ID: ").strip()
+        from_bed_id = read_required("Enter Current Bed ID: ")
 
         if bed_service.search_bed(from_bed_id) is None:
             print("Current bed not found!")
@@ -334,9 +381,9 @@ def receive_adt_event():
             from_bed_id
         )
 
-    elif choice == "3":
-        from_bed_id = input("Enter Current Bed ID: ").strip()
-        to_bed_id = input("Enter Destination Bed ID: ").strip()
+    else:
+        from_bed_id = read_required("Enter Current Bed ID: ")
+        to_bed_id = read_required("Enter Destination Bed ID: ")
 
         if bed_service.search_bed(from_bed_id) is None:
             print("Source bed not found!")
@@ -354,35 +401,35 @@ def receive_adt_event():
             to_bed_id
         )
 
-    else:
-        print("Invalid event type!")
-        return
+    if choice in ("1", "3"):
+        allowed = adt_monitor.check_assignment_allowed(source_system)
 
-    # Process ADT event
+        if not allowed:
+            return
+
     result = patient_flow.handle(event)
+
+    if not result.startswith("ignored"):
+        adt_monitor.record_event(event)
 
     bed_service.save_beds()
 
-    print("\nEvent Result:", result)
-
     if event.anomaly:
+        print("\nEvent Result: processed with anomaly")
         print("Anomaly:", event.anomaly)
+    else:
+        print("\nEvent Result:", result)
 
     if (
-        choice == "2"
+        choice in ("2", "3")
         and event.applied
         and not event.anomaly
     ):
-        discharged_bed = bed_service.search_bed(
-            event.from_bed_id
-        )
+        cleaned_bed = bed_service.search_bed(event.from_bed_id)
 
-        if discharged_bed and discharged_bed.status == "cleaning":
+        if cleaned_bed and cleaned_bed.status == "cleaning":
             print("\nCreating Cleaning Task...")
-
-            cleaning_manager.create_task(
-                discharged_bed.bed_id
-            )
+            cleaning_manager.create_task(cleaned_bed.bed_id)
 
 
 def view_event_history():
@@ -467,6 +514,8 @@ def patient_flow_menu():
         print("2. View ADT Event History")
         print("3. View Patient History")
         print("4. Check Feed Status")
+        print("5. Check ADT Feed Health")
+        print("6. View ADT Feed Details")
         print("0. Back to Main Menu")
 
         choice = input("Enter your choice: ")
@@ -482,6 +531,12 @@ def patient_flow_menu():
 
         elif choice == "4":
             check_feed_status()
+
+        elif choice == "5":
+            adt_monitor.check_feed_health()
+
+        elif choice == "6":
+            adt_monitor.view_feed_details()
 
         elif choice == "0":
             break
@@ -533,6 +588,53 @@ def cleaning_management_menu():
         else:
             print("Invalid choice!")
 
+def ward_occupancy_menu():
+    ward = input("Enter Ward Name: ").strip()
+
+    total = occupancy.get_total_beds(ward)
+
+    if total == 0:
+        print("Ward not found.")
+        return
+
+    print("\n===== WARD OCCUPANCY =====")
+    print("Total Beds:", total)
+    print("Occupied Beds:", occupancy.get_occupied_count(ward))
+    print("Available Beds:", occupancy.get_available_count(ward))
+    print("Reserved Beds:", occupancy.get_reserved_count(ward))
+
+    print(
+        "Occupancy Percentage:",
+        occupancy.get_occupancy_percentage(ward),
+        "%"
+    )
+
+
+def ward_forecasting_menu():
+    ward = input("Enter Ward Name: ").strip()
+
+    total = occupancy.get_total_beds(ward)
+
+    if total == 0:
+        print("Ward not found.")
+        return
+
+    forecast_24 = forecasting.forecast_24_hours(ward)
+    forecast_72 = forecasting.forecast_72_hours(ward)
+
+    additional_24 = forecasting.get_additional_beds_needed(ward, 24)
+    additional_72 = forecasting.get_additional_beds_needed(ward, 72)
+
+    print("\n===== WARD FORECASTING =====")
+    print("Current Occupied Beds:", occupancy.get_occupied_count(ward))
+    print("24-Hour Forecast:", forecast_24, "occupied beds")
+    print("72-Hour Forecast:", forecast_72, "occupied beds")
+
+    print("\n===== ADDITIONAL BED REQUIREMENT =====")
+    print("Total Bed Capacity:", total, "beds")
+    print("24-Hour Additional Beds Needed:", additional_24, "beds")
+    print("72-Hour Additional Beds Needed:", additional_72, "beds")
+
 #Main 
 
 def main():
@@ -542,6 +644,8 @@ def main():
         print("2. Patient Flow Management")
         print("3. Cleaning Management")
         print("4. Bed Request & Assignment Management")
+        print("5. Ward Occupancy")
+        print("6. Ward Forecasting")
         print("0. Exit")
 
         choice = input("Enter your choice: ")
@@ -555,9 +659,14 @@ def main():
         elif choice == "3":
             cleaning_management_menu()
 
-
         elif choice == "4":
             request_menu()
+
+        elif choice == "5":
+            ward_occupancy_menu()
+
+        elif choice == "6":
+            ward_forecasting_menu()
 
         elif choice == "0":
             print("Exiting Hospital Management System...")

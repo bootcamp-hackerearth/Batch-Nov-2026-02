@@ -1,3 +1,4 @@
+
 from datetime import datetime, timedelta, timezone
 
 
@@ -65,3 +66,4 @@ class CleaningTask:
             due_at=data["due_at"],
             completed_at=data.get("completed_at")
         )
+
