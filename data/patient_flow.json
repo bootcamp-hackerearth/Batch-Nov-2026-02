@@ -1,6 +1,44 @@
 {
-    "events": [],
-    "last_applied": {},
-    "feed_state": {},
+    "events": [
+        {
+            "source_system": "HIC",
+            "source_seq": 1,
+            "event_type": "admit",
+            "patient_ref": "PAT123",
+            "from_bed_id": null,
+            "to_bed_id": "B300",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-05T23:04:49.392484"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 2,
+            "event_type": "admit",
+            "patient_ref": "hema123",
+            "from_bed_id": null,
+            "to_bed_id": "B102",
+            "applied": true,
+            "anomaly": "Patient is already admitted to a bed",
+            "received_at": "2026-12-06T08:32:58.044559"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 3,
+            "event_type": "discharge",
+            "patient_ref": "hema123",
+            "from_bed_id": "B102",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-06T08:33:38.813932"
+        }
+    ],
+    "last_applied": {
+        "HIC": 3
+    },
+    "feed_state": {
+        "HIC": "ok"
+    },
     "resend_requests": []
 }
