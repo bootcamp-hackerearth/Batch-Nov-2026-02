@@ -15,8 +15,8 @@
         "room": "R102",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "available",
-        "status_since": "2026-12-06T08:34:00.036537",
+        "status": "reserved",
+        "status_since": "2026-12-06T15:09:35.059623",
         "current_patient_ref": null
     },
     {
@@ -63,10 +63,10 @@
         "bed_id": "B110",
         "ward": "ICU",
         "room": "R110",
-        "gender_rule": "",
-        "isolation_type": "",
-        "status": "available",
-        "status_since": "2026-12-03T09:53:17.375120+00:00",
+        "gender_rule": "any",
+        "isolation_type": "none",
+        "status": "cleaning",
+        "status_since": "2026-12-06T12:54:58.532756+00:00",
         "current_patient_ref": null
     },
     {
@@ -85,8 +85,8 @@
         "room": "R300",
         "gender_rule": "any",
         "isolation_type": "none",
-        "status": "occupied",
-        "status_since": "2026-12-05T17:34:49.392484+00:00",
-        "current_patient_ref": "PAT123"
+        "status": "available",
+        "status_since": "2026-12-06T18:52:15.348793",
+        "current_patient_ref": null
     }
 ]

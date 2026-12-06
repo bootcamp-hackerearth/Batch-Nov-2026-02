@@ -1,3 +1,4 @@
+
 def check_gender_compatibility(bed, request):
 
     bed_gender_rule = bed.gender_rule.strip().lower()

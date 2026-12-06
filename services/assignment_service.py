@@ -128,7 +128,8 @@ class AssignmentService:
         
         self.bed_service.update_bed_status(
             selected_bed.bed_id,
-            "reserved"
+            "reserved",
+            request.patient_ref
         )
 
        
