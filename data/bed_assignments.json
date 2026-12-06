@@ -28,5 +28,11 @@
         "request_id": "REQ009",
         "bed_id": "B110",
         "assigned_at": "2026-12-06T15:26:26"
+    },
+    {
+        "assignment_id": "ASN006",
+        "request_id": "REQ011",
+        "bed_id": "B110",
+        "assigned_at": "2026-12-06T18:18:00"
     }
 ]

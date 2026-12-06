@@ -117,6 +117,18 @@
         "requested_at": "2026-12-06T15:25:53",
         "assigned_bed_id": null,
         "status": "pending",
-        "priority_score": 40
+        "priority_score": 45
+    },
+    {
+        "request_id": "REQ011",
+        "patient_ref": "PAT14",
+        "urgency": "critical",
+        "needs_isolation": "none",
+        "requested_ward": "ICU",
+        "gender": "male",
+        "requested_at": "2026-12-06T18:13:58",
+        "assigned_bed_id": "B110",
+        "status": "assigned",
+        "priority_score": 50
     }
 ]
