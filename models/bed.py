@@ -39,7 +39,7 @@ class Bed:
 
         self.status = status
 
-        if status == "occupied":
+        if status in ("occupied", "reserved"):
             self.current_patient_ref = patient_ref
         else:
             self.current_patient_ref = None

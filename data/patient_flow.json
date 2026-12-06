@@ -32,10 +32,32 @@
             "applied": true,
             "anomaly": null,
             "received_at": "2026-12-06T08:33:38.813932"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 4,
+            "event_type": "admit",
+            "patient_ref": "PAT4",
+            "from_bed_id": null,
+            "to_bed_id": "B110",
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-06T15:27:09.830051"
+        },
+        {
+            "source_system": "HIC",
+            "source_seq": 5,
+            "event_type": "discharge",
+            "patient_ref": "PAT4",
+            "from_bed_id": "B110",
+            "to_bed_id": null,
+            "applied": true,
+            "anomaly": null,
+            "received_at": "2026-12-06T15:28:06.703494"
         }
     ],
     "last_applied": {
-        "HIC": 3
+        "HIC": 5
     },
     "feed_state": {
         "HIC": "ok"
