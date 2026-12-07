@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from datetime import datetime
 
 from exceptions import DuplicateEventError
 from models.adt_event import AdtEvent
@@ -142,19 +143,24 @@ class PatientFlowService:
 
         if event.from_bed_id:
             event.from_bed_id = event.from_bed_id.strip()
+
         if event.to_bed_id:
             event.to_bed_id = event.to_bed_id.strip()
 
         if event.source_system not in self.last_applied:
-            return False
+            return "source not configured"
+
         if event.source_seq <= self.last_applied[event.source_system]:
-            return False
+            return "already applied or older than start sequence"
 
         try:
+            event.received_at = datetime.now()
             self.log.add(event)
+
         except DuplicateEventError:
-            return False
-        return True
+            return "duplicate event"
+
+        return None
 
 
     def process(self,source_system):
@@ -183,9 +189,11 @@ class PatientFlowService:
             self.feed_state[source_system] = "ok"
         return missing
 
-    def handle(self,event):
-        if not self.receive(event):
-            return "ignored"
+    def handle(self, event):
+        reason = self.receive(event)
+        if reason:
+            return f"ignored ({reason})"
+
         self.process(event.source_system)
         self.check_gaps(event.source_system)
         self.save_patient_flow()

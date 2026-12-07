@@ -1,8 +1,6 @@
 from models.cleaning_task import CleaningTask
 import json
 from pathlib import Path
-
-
 class CleaningManager:
 
     def __init__(self, bed_service):
@@ -10,14 +8,6 @@ class CleaningManager:
         self.beds = bed_service.beds
         self.tasks = []
         self.next_task_id = 1
-
-
-class CleaningManager:
-
-    def __init__(self, bed_service):
-        self.bed_service = bed_service
-        self.beds = bed_service.beds
-        self.tasks = []
 
         self.file_path = (
             Path(__file__).resolve().parent.parent
@@ -25,10 +15,8 @@ class CleaningManager:
             / "cleaning_tasks.json"
         )
 
-        self.next_task_id = 1
         self.load_tasks()
 
-    # LOAD TASKS FROM JSON
     def load_tasks(self):
 
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
@@ -46,10 +34,9 @@ class CleaningManager:
 
         if self.tasks:
             self.next_task_id = max(
-                task.task_id for task in self.tasks
+                int(task.task_id) for task in self.tasks
             ) + 1
 
-    # SAVE TASKS TO JSON
     def save_tasks(self):
 
         data = [
@@ -69,42 +56,49 @@ class CleaningManager:
 
         if bed is None:
             print("Bed not found!")
-            return
+            return None
 
         if bed.status != "cleaning":
             print("Cleaning task cannot be created.")
             print("Bed must be in cleaning status.")
-            return
+            return None
+        for existing_task in self.tasks:
+            if (
+                existing_task.bed_id == bed_id
+                and not existing_task.is_completed()
+            ):
+                print("A pending cleaning task already exists.")
+                return existing_task
 
         task = CleaningTask(self.next_task_id, bed_id)
 
         self.tasks.append(task)
         self.next_task_id += 1
+        self.save_tasks()
 
         print("Cleaning task created successfully.")
         print("Task ID:", task.task_id)
         print("Bed ID:", task.bed_id)
         print("Due At:", task.due_at)
 
+        return task
+
     def complete_task(self, task_id):
-
         for task in self.tasks:
-
-            if task.task_id == task_id:
-
+            if str(task.task_id) == str(task_id):
                 if task.is_completed():
                     print("Task already completed.")
-                    return
+                    return False
 
                 bed = self.find_bed(task.bed_id)
 
                 if bed is None:
                     print("Bed not found!")
-                    return
+                    return False
 
                 if bed.status != "cleaning":
                     print("Bed is not in cleaning status!")
-                    return
+                    return False
 
                 self.bed_service.update_bed_status(
                     task.bed_id,
@@ -113,28 +107,28 @@ class CleaningManager:
 
                 if bed.status == "available":
                     task.complete()
+                    self.save_tasks()
                     print("Cleaning completed successfully.")
                     print("Completed At:", task.completed_at)
+                    return True
 
-                return
+                return False
 
         print("Task not found.")
+        return False
 
     def view_tasks(self):
-
         if not self.tasks:
             print("No cleaning tasks found.")
             return
 
         for task in self.tasks:
-
             if task.is_completed():
                 status = "Completed"
             elif task.is_overdue():
                 status = "Overdue"
             else:
                 status = "Pending"
-
             print(
                 f"Task ID: {task.task_id} | "
                 f"Bed ID: {task.bed_id} | "
@@ -143,9 +137,7 @@ class CleaningManager:
             )
 
     def check_overdue(self):
-
         found = False
-
         for task in self.tasks:
 
             if task.is_overdue():
@@ -155,6 +147,5 @@ class CleaningManager:
                     f"Bed ID: {task.bed_id} | "
                     f"Task ID: {task.task_id}"
                 )
-
         if not found:
             print("No overdue cleaning tasks.")
