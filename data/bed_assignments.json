@@ -33,6 +33,9 @@
         "assignment_id": "ASN006",
         "request_id": "REQ011",
         "bed_id": "B110",
-        "assigned_at": "2026-12-06T18:18:00"
+        "assigned_at": "2026-12-06T18:18:00",
+        "bed_id": "B213",
+        "assigned_at": "2026-12-04T12:48:41"
+
     }
 ]

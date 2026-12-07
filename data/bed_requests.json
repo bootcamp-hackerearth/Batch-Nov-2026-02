@@ -33,7 +33,9 @@
         "requested_at": "2026-12-03T19:27:29",
         "assigned_bed_id": "B112",
         "status": "assigned",
-        "priority_score": 110
+        "assigned_bed_id": null,
+        "status": "pending",
+        "priority_score": 104
     },
     {
         "request_id": "REQ004",
@@ -74,6 +76,7 @@
     {
         "request_id": "REQ007",
         "patient_ref": "PAT123",
+        "patient_ref": "PAT115",
         "urgency": "high",
         "needs_isolation": "none",
         "requested_ward": "ICU",
@@ -130,5 +133,9 @@
         "assigned_bed_id": "B110",
         "status": "assigned",
         "priority_score": 50
+        "requested_at": "2026-12-04T12:46:48",
+        "assigned_bed_id": "B213",
+        "status": "assigned",
+        "priority_score": 70
     }
 ]

@@ -88,5 +88,15 @@
         "status": "available",
         "status_since": "2026-12-06T18:52:15.348793",
         "current_patient_ref": null
+    },
+    {
+        "bed_id": "B213",
+        "ward": "ICU",
+        "room": "R113",
+        "gender_rule": "any",
+        "isolation_type": "none",
+        "status": "occupied",
+        "status_since": "2026-12-04T07:21:03.302513+00:00",
+        "current_patient_ref": "PAT115"
     }
 ]

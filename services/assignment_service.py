@@ -105,12 +105,10 @@ class AssignmentService:
         )
 
         if request is None:
-            print("\nRequest not found.")
-            return
+            raise RequestNotFoundError(request_id)
 
         if request.status != "pending":
-            raise BedAssignmentFailedError(selected_bed.bed_id)
-
+            raise InvalidRequestStateError(request_id, request.status)
         
         
         request.priority_score = calculate_priority(request)

@@ -6,6 +6,12 @@ def check_gender_compatibility(bed, request):
 
     if bed_gender_rule not in ("any", "male", "female"):
         return False
+ISOLATION_LEVELS = {
+    "none": 0,
+    "contact": 1,
+    "droplet": 2,
+    "airborne": 3,
+}
 
     if patient_gender not in ("male", "female"):
         return False
@@ -38,7 +44,10 @@ def check_isolation_compatibility(bed, request):
         isolation_levels[bed_isolation]
         >= isolation_levels[required_isolation]
     )
+    if bed_isolation not in ISOLATION_LEVELS or required_isolation not in ISOLATION_LEVELS:
+        return False
 
+    return ISOLATION_LEVELS[bed_isolation] >= ISOLATION_LEVELS[required_isolation]
 
 def check_ward_compatibility(bed, request):
 
