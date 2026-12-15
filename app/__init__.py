@@ -15,6 +15,7 @@ from app.routes.bed_request_routes import bed_request_bp
 from app.models.bed_assignment import Assignment
 from app.routes.assignment_routes import assignment_bp
 from app.routes.cleaning_routes import cleaning_bp
+from app.routes.ward_occupancy_routes import ward_occupancy_bp
 
 def create_app():
 
@@ -32,4 +33,8 @@ def create_app():
     app.register_blueprint(bed_request_bp, url_prefix="/api")
     app.register_blueprint(assignment_bp,url_prefix="/api")
     app.register_blueprint(cleaning_bp)
+    app.register_blueprint(
+    ward_occupancy_bp,
+    url_prefix="/api"
+)
     return app
