@@ -40,7 +40,6 @@ class Bed(db.Model):
         default="available"
     )
 
-    # Keep ISO string format for compatibility with Sprint 1
     status_since = db.Column(
         db.String(40),
         nullable=False
