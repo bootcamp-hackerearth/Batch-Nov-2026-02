@@ -7,7 +7,7 @@ from app.services.bed_service import BedService
 cleaning_bp = Blueprint(
     "cleaning",
     __name__,
-    url_prefix="/api/cleaning"
+    
 )
 
 bed_service = BedService()
@@ -15,7 +15,7 @@ cleaning_service = CleaningService(bed_service)
 
 
 # 1. Create cleaning task
-@cleaning_bp.route("/tasks", methods=["POST"])
+@cleaning_bp.route("/cleaning/tasks", methods=["POST"])
 def create_cleaning_task():
 
     data = request.get_json()
@@ -42,7 +42,7 @@ def create_cleaning_task():
 
 
 # 2. View all cleaning tasks
-@cleaning_bp.route("/tasks", methods=["GET"])
+@cleaning_bp.route("/cleaning/tasks", methods=["GET"])
 def view_cleaning_tasks():
 
     tasks = cleaning_service.view_tasks()

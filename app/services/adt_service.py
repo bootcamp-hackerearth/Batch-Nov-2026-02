@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from sqlalchemy.exc import IntegrityError
 from app.extensions import db
 from app.models.adt_event import AdtEvent
@@ -11,6 +11,29 @@ def utc_now():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 class AdtService:
+    
+    def parse_event_time(self, value):
+        if not value:
+            raise ValueError("Event time is required")
+
+        accepted_formats = [
+            "%d-%m-%Y %H:%M",
+            "%d-%m-%Y %I:%M %p",
+            "%Y-%m-%d %H:%M"
+        ]
+
+        for date_format in accepted_formats:
+            try:
+                return datetime.strptime(value, date_format)
+            except ValueError:
+                continue
+
+        try:
+            return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            raise ValueError(
+                "Invalid event time. Use DD-MM-YYYY HH:MM"
+            )
     def configure_source(self, source_system, start_seq=1):
         source_system = source_system.strip()
         if not source_system:
@@ -40,6 +63,10 @@ class AdtService:
         for field in required_fields:
             if field not in data or data[field] in (None, ""):
                 raise ValueError(f"{field} is required!")
+        
+        data["event_time"] = self.parse_event_time(
+                data["event_time"]
+            ).isoformat()
         source_system = str(data["source_system"]).strip()
         patient_ref = str(data["patient_ref"]).strip()
         event_type = str(data["event_type"]).strip().lower()
@@ -313,3 +340,44 @@ class AdtService:
             source.feed_state = "ok"
         db.session.commit()
         return missing_sequences
+
+    def check_stale_feeds(self):
+        sources = AdtSource.query.all()
+        current_time = utc_now()
+
+        for source in sources:
+            if source.last_received_at is None:
+                source.feed_state = "stale"
+                continue
+
+            elapsed_time = current_time - source.last_received_at
+
+            if elapsed_time > timedelta(minutes=10):
+                source.feed_state = "stale"
+            elif source.feed_state != "degraded":
+                source.feed_state = "ok"
+
+        db.session.commit()
+        
+    def get_feed_status(self):
+        self.check_stale_feeds()
+
+        sources = AdtSource.query.all()
+
+        result = []
+
+        for source in sources:
+            result.append({
+                "source_system": source.source_system,
+                "feed_state": source.feed_state,
+                "last_applied_seq": source.last_applied_seq,
+                "last_received_at": (
+                    source.last_received_at.isoformat()
+                    if source.last_received_at else None
+                )
+            })
+
+        return result
+        
+    
+    

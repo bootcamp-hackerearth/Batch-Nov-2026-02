@@ -34,3 +34,17 @@ def receive_adt_event():
         return jsonify({
             "error": str(error)
         }), 500
+
+@adt_bp.route("/v1/monitor", methods=["GET"])
+def monitor_adt_feeds():
+    try:
+        service = AdtService()
+        result = service.get_feed_status()
+
+        return jsonify({
+            "message": "ADT feed status retrieved successfully",
+            "feeds": result
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

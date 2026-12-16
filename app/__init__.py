@@ -33,7 +33,7 @@ def create_app():
     app.register_blueprint(adt_bp, url_prefix="/api")
     app.register_blueprint(bed_request_bp, url_prefix="/api")
     app.register_blueprint(assignment_bp,url_prefix="/api")
-    app.register_blueprint(cleaning_bp)
-    app.register_blueprint(ward_occupancy_bp)
+    app.register_blueprint(cleaning_bp,url_prefix="/api")
+    app.register_blueprint(ward_occupancy_bp,url_prefix="/api")
     app.register_blueprint(forecast_bp, url_prefix="/api")
     return app
