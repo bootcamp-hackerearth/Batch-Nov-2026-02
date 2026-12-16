@@ -41,16 +41,10 @@ def receive_adt_event():
 
     except Exception:
 
-        current_app.logger.exception(
-            "Error while processing ADT event"
-        )
-
         return jsonify({
             "status": "error",
             "message": "An internal error occurred while processing the ADT event."
         }), 500
-
-
 
 @adt_bp.route("/sources", methods=["POST"])
 def configure_adt_source():

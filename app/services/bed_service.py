@@ -107,7 +107,7 @@ class BedService:
 
         return bed
 
-    
+
     @staticmethod
     def update_bed(bed_id, bed_data):
 
