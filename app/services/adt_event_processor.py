@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from app.extensions import db
-from app.models import Bed,CleaningTask
+from app.models import Bed, CleaningTask
 
 class AdtEventProcessor:
 
@@ -9,9 +9,12 @@ class AdtEventProcessor:
     def process_event(event):
         now = datetime.now(timezone.utc)
 
+        if event.event_type not in ("admit", "discharge", "transfer"):
+            return f"Unsupported ADT event type: {event.event_type}"
+
         if event.event_type == "admit":
 
-            bed = db.session.get(Bed, event.to_bed_id)
+            bed = db.session.get(Bed, event.to_bed_id, with_for_update=True)
 
             if not bed:
                 return "Destination bed does not exist."
@@ -40,7 +43,7 @@ class AdtEventProcessor:
 
         elif event.event_type == "discharge":
 
-            bed = db.session.get(Bed, event.from_bed_id)
+            bed = db.session.get(Bed, event.from_bed_id, with_for_update=True)
 
             if not bed:
                 return "Source bed does not exist."
@@ -63,15 +66,12 @@ class AdtEventProcessor:
 
         elif event.event_type == "transfer":
 
-            from_bed = db.session.get(
-                Bed,
-                event.from_bed_id
-            )
+            beds = {}
+            for bed_id in sorted({event.from_bed_id, event.to_bed_id}):
+                beds[bed_id] = db.session.get(Bed, bed_id, with_for_update=True)
 
-            to_bed = db.session.get(
-                Bed,
-                event.to_bed_id
-            )
+            from_bed = beds[event.from_bed_id]
+            to_bed = beds[event.to_bed_id]
 
             if not from_bed or not to_bed:
                 return "Source or destination bed does not exist."
@@ -97,6 +97,10 @@ class AdtEventProcessor:
             from_bed.status = "cleaning"
             from_bed.current_patient_ref = None
             from_bed.status_since = now
+
+            cleaning_task = CleaningTask(bed_id=from_bed.bed_id)
+
+            db.session.add(cleaning_task)
 
             to_bed.status = "occupied"
             to_bed.current_patient_ref = event.patient_ref

@@ -116,8 +116,7 @@ def update_bed_status(bed_id):
 
         bed = BedService.update_bed_status(
             bed_id=bed_id,
-            new_status=data["status"],
-            patient_ref=data.get("current_patient_ref")
+            new_status=data["status"]
         )
 
         return jsonify({
@@ -139,7 +138,6 @@ def update_bed_status(bed_id):
             "status": "error",
             "message": str(e)
         }), status_code
-
 
 @bed_bp.route("/ward/<string:ward>", methods=["GET"])
 def filter_bed_by_ward(ward):
@@ -170,3 +168,29 @@ def filter_bed_by_status(status):
             "status": "error",
             "message": str(e)
         }), 400
+
+@bed_bp.route("/<string:bed_id>", methods=["DELETE"])
+def delete_bed(bed_id):
+
+    try:
+        BedService.delete_bed(bed_id)
+
+        return jsonify({
+            "status": "success",
+            "message": "Bed deleted successfully"
+        }), 200
+
+    except ValueError as e:
+        error_message = str(e)
+
+        if error_message == "Bed not found.":
+            status_code = 404
+        elif error_message.startswith("Cannot delete"):
+            status_code = 409
+        else:
+            status_code = 400
+
+        return jsonify({
+            "status": "error",
+            "message": error_message
+        }), status_code

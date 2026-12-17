@@ -5,7 +5,7 @@ from app.models.bed import Bed
 from app.models.bed_request import BedRequest
 from app.models.bed_assignment import BedAssignment
 
-from app.services.bed_compatibility import is_bed_compatible
+from app.services.bed_compatibility import is_bed_compatible, ISOLATION_LEVELS
 from app.services.priority import calculate_priority
 from app.services.priority_queue import sort_requests_by_priority
 
@@ -50,7 +50,9 @@ class AssignmentService:
 
         return sorted(
             compatible_beds,
-            key=lambda bed: bed.bed_id
+            key=lambda bed: (
+                    ISOLATION_LEVELS[bed.isolation_type.strip().lower()],bed.bed_id
+                )
         )
 
     @staticmethod

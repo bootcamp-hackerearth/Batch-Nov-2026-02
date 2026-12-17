@@ -53,12 +53,9 @@ class BedService:
         bed = db.session.get(Bed,bed_id)
         return bed
 
+    
     @staticmethod
     def update_bed_status(bed_id, new_status, patient_ref=None):
-        valid_statuses = Bed.STATUSES
-
-        if new_status not in valid_statuses:
-            raise ValueError("Invalid bed status.")
 
         bed = BedService.search_bed(bed_id)
 
@@ -66,10 +63,7 @@ class BedService:
             raise ValueError("Bed not found.")
 
         allowed_transitions = {
-            "available": ["reserved", "blocked"],
-            "reserved": ["occupied", "available", "blocked"],
-            "occupied": ["cleaning"],
-            "cleaning": ["available", "blocked"],
+            "available": ["blocked"],
             "blocked": ["available"]
         }
 
@@ -77,26 +71,11 @@ class BedService:
 
         if new_status not in allowed_transitions.get(old_status, []):
             raise ValueError(
-                f"Cannot change status from {old_status} to {new_status}."
+                f"Manual status update from {old_status} to {new_status} is not allowed."
             )
-
-        if new_status in ("reserved", "occupied") and not patient_ref:
-            raise ValueError(
-                "Patient reference is required for reserved or occupied beds."
-            )
-
-        if old_status == "reserved" and new_status == "occupied":
-            if bed.current_patient_ref != patient_ref:
-                raise ValueError(
-                    "Patient reference does not match the reservation."
-                )
-
-        if new_status in ("reserved", "occupied"):
-            bed.current_patient_ref = patient_ref
-        else:
-            bed.current_patient_ref = None
 
         bed.status = new_status
+        bed.current_patient_ref = None
         bed.status_since = datetime.now(timezone.utc)
 
         try:
@@ -106,7 +85,6 @@ class BedService:
             raise
 
         return bed
-
 
     @staticmethod
     def update_bed(bed_id, bed_data):
@@ -188,3 +166,30 @@ class BedService:
 
         return beds
 
+    @staticmethod
+    def delete_bed(bed_id):
+        bed = BedService.search_bed(bed_id)
+
+        if bed is None:
+            raise ValueError("Bed not found.")
+
+        if bed.status not in ("available", "blocked"):
+            raise ValueError(
+                "Only available or blocked beds can be deleted."
+            )
+
+        try:
+            db.session.delete(bed)
+            db.session.commit()
+
+        except IntegrityError:
+            db.session.rollback()
+            raise ValueError(
+                "Cannot delete this bed because related records exist."
+            )
+
+        except Exception:
+            db.session.rollback()
+            raise
+
+        return True

@@ -42,7 +42,13 @@ class CleaningTask(db.Model):
         return self.completed_at is not None
 
     def is_overdue(self):
-        return (
-            not self.is_completed()
-            and datetime.now(timezone.utc) > self.due_at
-        )
+
+        if self.is_completed():
+            return False
+
+        due_at = self.due_at
+
+        if due_at.tzinfo is None:
+            due_at = due_at.replace(tzinfo=timezone.utc)
+
+        return datetime.now(timezone.utc) > due_at

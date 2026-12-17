@@ -1,6 +1,10 @@
-from marshmallow import Schema, fields, validate, validates_schema, ValidationError
+from marshmallow import Schema, fields, validate, validates_schema, ValidationError, RAISE
 
 class BedSchema(Schema):
+
+    class Meta:
+        unknown = RAISE
+
     bed_id = fields.String(
         required=True,
         validate=validate.Length(min=1, max=20)
@@ -30,39 +34,17 @@ class BedSchema(Schema):
 
     status = fields.String(
         load_default="available",
-        validate=validate.OneOf([
-            "available", "occupied", "reserved",
-            "cleaning", "blocked"
-        ])
-    )
-
-    current_patient_ref = fields.String(
-        allow_none=True,
-        load_default=None,
-        validate=validate.Length(min=1, max=50)
+        validate=validate.OneOf(["available", "blocked"])
     )
 
     status_since = fields.DateTime(dump_only=True)
-
-    @validates_schema
-    def validate_patient_reference(self, data, **kwargs):
-
-        status = data.get("status", "available")
-        patient_ref = data.get("current_patient_ref")
-
-        if status in ("reserved", "occupied") and not patient_ref:
-            raise ValidationError({
-                "current_patient_ref":
-                "Patient reference is required for reserved or occupied beds."
-            })
-
-        if status not in ("reserved", "occupied") and patient_ref:
-            raise ValidationError({
-                "current_patient_ref":
-                "Patient reference is only allowed for reserved or occupied beds."
-            })
+    current_patient_ref = fields.String(dump_only=True)
 
 class BedInfoUpdateSchema(Schema):
+
+    class Meta:
+        unknown = RAISE
+
     ward = fields.String(
         validate=validate.Length(min=1, max=100)
     )
@@ -90,33 +72,12 @@ class BedInfoUpdateSchema(Schema):
 
 class BedStatusUpdateSchema(Schema):
 
+    class Meta:
+        unknown = RAISE
+
     status = fields.String(
         required=True,
-        validate=validate.OneOf([
-            "available", "occupied", "reserved",
-            "cleaning", "blocked"
-        ])
+        validate=validate.OneOf(["available", "blocked"])
     )
 
-    current_patient_ref = fields.String(
-        allow_none=True,
-        validate=validate.Length(min=1, max=50)
-    )
-
-    @validates_schema
-    def validate_patient_reference(self,data,**kwargs):
-
-        status = data.get("status")
-        patient_ref = data.get("current_patient_ref")
-
-        if status in ("reserved", "occupied") and not patient_ref:
-            raise ValidationError({
-                "current_patient_ref":
-                "Patient reference is required for reserved or occupied beds."
-            })
-
-        if status not in ("reserved", "occupied") and patient_ref:
-            raise ValidationError({
-                "current_patient_ref":
-                "Patient reference is only allowed for reserved or occupied beds."
-            })
+    

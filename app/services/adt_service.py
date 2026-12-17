@@ -4,7 +4,6 @@ from app.extensions import db
 from app.models import (AdtEvent,AdtSource,AdtResendRequest)
 from app.services.adt_event_processor import AdtEventProcessor
 
-
 class AdtService:
 
     @staticmethod
@@ -78,7 +77,7 @@ class AdtService:
                     "message": "Event sequence has already been handled."
                 }
 
-            # Store the incoming event.
+#stores the incoming adt event
             event = AdtEvent(
                 source_system=source_system,
                 source_seq=source_seq,
@@ -94,7 +93,7 @@ class AdtService:
 
             source.last_received_at = datetime.now(timezone.utc)
 
-            # Check for missing sequences.
+#checks for missing sequences
             if source_seq > source.last_applied_seq + 1:
 
                 event.processing_status = "pending"
