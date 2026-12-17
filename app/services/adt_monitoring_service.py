@@ -1,6 +1,29 @@
 from app.models import AdtSource, AdtEvent, AdtResendRequest
+from datetime import datetime, timezone, timedelta
 
 class AdtMonitoringService:
+
+    @staticmethod
+    def get_feed_status(source):
+
+        if source.last_received_at is None:
+            return "UNKNOWN"
+
+        last_received = source.last_received_at
+
+        if last_received.tzinfo is None:
+            last_received = last_received.replace(
+                tzinfo=timezone.utc
+            )
+
+        time_difference = (
+            datetime.now(timezone.utc) - last_received
+        )
+
+        if time_difference > timedelta(minutes=10):
+            return "STALE"
+
+        return "HEALTHY"
 
     @staticmethod
     def get_sources():
@@ -14,6 +37,7 @@ class AdtMonitoringService:
                 "source_system": source.source_system,
                 "last_applied_seq": source.last_applied_seq,
                 "feed_state": source.feed_state,
+                "feed_health": AdtMonitoringService.get_feed_status(source),
                 "last_received_at": (
                     source.last_received_at.isoformat()
                     if source.last_received_at
