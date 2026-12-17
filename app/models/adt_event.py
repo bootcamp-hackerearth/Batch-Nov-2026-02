@@ -11,7 +11,7 @@ class AdtEvent(db.Model):
     )
 
     source_system = db.Column(
-        db.String(50),
+        db.String(10),
         nullable=False
     )
 
@@ -21,22 +21,22 @@ class AdtEvent(db.Model):
     )
 
     event_type = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=False
     )
 
     patient_ref = db.Column(
-        db.String(50),
+        db.String(10),
         nullable=False
     )
 
     from_bed_id = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=True
     )
 
     to_bed_id = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=True
     )
 
@@ -47,7 +47,7 @@ class AdtEvent(db.Model):
     )
 
     anomaly = db.Column(
-        db.String(255),
+        db.String(200),
         nullable=True
     )
 

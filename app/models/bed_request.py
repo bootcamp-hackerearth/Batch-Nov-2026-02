@@ -18,28 +18,28 @@ class BedRequest(db.Model):
     )
 
     request_id = db.Column(
-        db.String(20),
+        db.String(10),
         primary_key=True
     )
 
     patient_ref = db.Column(
-        db.String(50),
+        db.String(10),
         nullable=False
     )
 
     urgency = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=False
     )
 
     needs_isolation = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=False,
         default="none"
     )
 
     requested_ward = db.Column(
-        db.String(100),
+        db.String(10),
         nullable=False
     )
 
@@ -55,13 +55,13 @@ class BedRequest(db.Model):
     )
 
     assigned_bed_id = db.Column(
-        db.String(20),
+        db.String(10),
         db.ForeignKey("bed.bed_id"),
         nullable=True
     )
 
     status = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=False,
         default="pending"
     )

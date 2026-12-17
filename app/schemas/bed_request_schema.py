@@ -10,7 +10,7 @@ class BedRequestSchema(Schema):
 
     patient_ref = fields.String(
         required=True,
-        validate=validate.Length(min=1, max=50)
+        validate=validate.Length(min=1, max=10)
     )
 
     urgency = fields.Raw(
@@ -23,7 +23,7 @@ class BedRequestSchema(Schema):
 
     requested_ward = fields.String(
         required=True,
-        validate=validate.Length(min=1, max=100)
+        validate=validate.Length(min=1, max=10)
     )
 
     gender = fields.String(

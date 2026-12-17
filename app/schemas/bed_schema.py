@@ -7,17 +7,17 @@ class BedSchema(Schema):
 
     bed_id = fields.String(
         required=True,
-        validate=validate.Length(min=1, max=20)
+        validate=validate.Length(min=1, max=10)
     )
 
     ward = fields.String(
         required=True,
-        validate=validate.Length(min=1, max=100)
+        validate=validate.Length(min=1, max=10)
     )
 
     room = fields.String(
         required=True,
-        validate=validate.Length(min=1, max=50)
+        validate=validate.Length(min=1, max=10)
     )
 
     gender_rule = fields.String(
@@ -46,11 +46,11 @@ class BedInfoUpdateSchema(Schema):
         unknown = RAISE
 
     ward = fields.String(
-        validate=validate.Length(min=1, max=100)
+        validate=validate.Length(min=1, max=10)
     )
 
     room = fields.String(
-        validate=validate.Length(min=1, max=50)
+        validate=validate.Length(min=1, max=10)
     )
 
     gender_rule = fields.String(

@@ -12,7 +12,7 @@ class CleaningTask(db.Model):
     )
 
     bed_id = db.Column(
-        db.String(20),
+        db.String(10),
         db.ForeignKey("bed.bed_id"),
         nullable=False
     )

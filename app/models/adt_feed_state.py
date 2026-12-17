@@ -5,7 +5,7 @@ class AdtSource(db.Model):
     __tablename__ = "adt_sources"
 
     source_system = db.Column(
-        db.String(50),
+        db.String(10),
         primary_key=True
     )
 

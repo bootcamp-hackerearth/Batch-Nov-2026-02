@@ -10,7 +10,7 @@ class AdtResendRequest(db.Model):
     )
 
     source_system = db.Column(
-        db.String(50),
+        db.String(10),
         db.ForeignKey("adt_sources.source_system"),
         nullable=False
     )
@@ -21,7 +21,7 @@ class AdtResendRequest(db.Model):
     )
 
     status = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=False,
         default="pending"
     )

@@ -6,19 +6,19 @@ class BedAssignment(db.Model):
     __tablename__ = "bed_assignments"
 
     assignment_id = db.Column(
-        db.String(20),
+        db.String(10),
         primary_key=True
     )
 
     request_id = db.Column(
-        db.String(20),
+        db.String(10),
         db.ForeignKey("bed_requests.request_id"),
         nullable=False,
         unique=True
     )
 
     bed_id = db.Column(
-        db.String(20),
+        db.String(10),
         db.ForeignKey("bed.bed_id"),
         nullable=False
     )

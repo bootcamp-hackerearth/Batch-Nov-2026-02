@@ -4,7 +4,7 @@ class AdtEventSchema(Schema):
 
     source_system = fields.String(
         required=True,
-        validate=validate.Length(min=1, max=50)
+        validate=validate.Length(min=1, max=10)
     )
 
     source_seq = fields.Integer(
@@ -23,19 +23,19 @@ class AdtEventSchema(Schema):
 
     patient_ref = fields.String(
         required=True,
-        validate=validate.Length(min=1, max=50)
+        validate=validate.Length(min=1, max=10)
     )
 
     from_bed_id = fields.String(
         allow_none=True,
         load_default=None,
-        validate=validate.Length(min=1, max=20)
+        validate=validate.Length(min=1, max=10)
     )
 
     to_bed_id = fields.String(
         allow_none=True,
         load_default=None,
-        validate=validate.Length(min=1, max=20)
+        validate=validate.Length(min=1, max=10)
     )
 
     @validates_schema

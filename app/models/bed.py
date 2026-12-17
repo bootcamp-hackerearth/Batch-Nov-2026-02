@@ -13,17 +13,17 @@ class Bed(db.Model):
     )
 
     bed_id = db.Column(
-        db.String(20),
+        db.String(10),
         primary_key=True
     )
 
     ward = db.Column(
-        db.String(100),
+        db.String(10),
         nullable=False
     )
 
     room = db.Column(
-        db.String(50),
+        db.String(10),
         nullable=False
     )
 
@@ -34,13 +34,13 @@ class Bed(db.Model):
     )
 
     isolation_type = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=False,
         default="none"
     )
 
     status = db.Column(
-        db.String(20),
+        db.String(10),
         nullable=False,
         default="available"
     )
@@ -52,7 +52,7 @@ class Bed(db.Model):
     )
 
     current_patient_ref = db.Column(
-        db.String(50),
+        db.String(10),
         nullable=True
     )
 
