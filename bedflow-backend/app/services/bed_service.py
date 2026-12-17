@@ -6,7 +6,7 @@ from app.models.bed import GENDER_RULES, ISOLATION_TYPES, STATUSES
 from app.utils.errors import ConflictError, NotFoundError, ValidationError
 from app.utils.validation import choice, require_str
 
-
+from app.services import cleaning_service
 
 ALLOWED_TRANSITIONS = {
     "available": ("reserved", "blocked"),
@@ -47,7 +47,7 @@ def list_beds(ward=None, status=None):
             Bed.status==choice(status,STATUSES,"status")
         )
 
-    return db.session.scalar(query).all()
+    return db.session.scalars(query).all()
 
 def create_bed(data):
     bed_id = require_str(data, "bed_id", 20)
@@ -71,6 +71,11 @@ def create_bed(data):
         current_patient_ref=patient_ref,
     )
     db.session.add(bed)
+
+    db.session.flush()
+
+    if status=="cleaning":
+        cleaning_service.ensure_task(bed)
     db.session.commit()
     return bed
 
@@ -96,6 +101,8 @@ def update_bed(bed_id,data):
 
 def apply_status(bed,status,patient_ref=None):
     bed.set_status(status,patient_ref)
+    if status == "cleaning":
+        cleaning_service.ensure_task(bed)
 
 def change_status(data, bed_id):
     status = choice(data.get("status"), STATUSES, "status")
@@ -106,6 +113,10 @@ def change_status(data, bed_id):
         raise ConflictError(
             f"Cannot change status from {bed.status} to {status}."
         )
+    if status == "available" and cleaning_service.open_task(bed_id):
+        raise ConflictError(
+        "Bed has an open cleaning task. Complete the task instead."
+    )
 
     patient_ref = data.get("current_patient_ref")
 
@@ -116,6 +127,8 @@ def change_status(data, bed_id):
             raise ConflictError(
                 "Bed is reserved for a different patient."
             )
+        from app.services import feed_service
+        feed_service.guard_stale_feed(data, f"admit to bed {bed_id}")
 
     apply_status(bed, status, patient_ref)
 

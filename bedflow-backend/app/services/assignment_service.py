@@ -5,6 +5,7 @@ from app.models import BedAssignment
 from app.services import bed_service, request_service
 from app.services.compatibility import is_bed_compatible
 from app.services.priority import calculate_priority
+from app.services import bed_service, feed_service, request_service
 from app.utils.errors import (
     BedAssignmentFailedError,
     ConflictError,
@@ -47,6 +48,7 @@ def _lock_first_compatible(request, candidates):
 
 def assign_bed(request_id, data):
     try:
+        feed_service.guard_stale_feed(data, f"assign request {request_id}")
         request = request_service.get_request(request_id, lock=True)
         if request.status != "pending":
             raise InvalidRequestStateError(request_id, request.status)
@@ -71,6 +73,8 @@ def assign_bed(request_id, data):
 def assign_next_request(data=None):
     try:
         queue = request_service.priority_queue()
+        data = data or {}
+        feed_service.guard_stale_feed(data, "auto assignment")
         for queued in queue:
             request = request_service.get_request(queued.request_id, lock=True)
             if request.status != "pending":
