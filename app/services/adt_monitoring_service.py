@@ -47,12 +47,26 @@ class AdtMonitoringService:
             for source in sources
         ]
 
+   
     @staticmethod
     def get_events(source_system=None):
-
         query = AdtEvent.query
 
-        if source_system:
+        if source_system is not None:
+            if not source_system.strip():
+                raise ValueError(
+                    "source_system cannot be empty."
+                )
+
+            source = AdtSource.query.filter_by(
+                source_system=source_system
+            ).first()
+
+            if source is None:
+                raise ValueError(
+                    f"Unknown ADT source system: {source_system}"
+                )
+
             query = query.filter_by(
                 source_system=source_system
             )

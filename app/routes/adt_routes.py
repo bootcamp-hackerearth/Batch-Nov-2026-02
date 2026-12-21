@@ -122,6 +122,12 @@ def get_adt_events():
             "data": events
         }), 200
 
+    except ValueError as e:
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        }), 400
+
     except Exception:
 
         return jsonify({
