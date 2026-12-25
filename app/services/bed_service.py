@@ -45,12 +45,19 @@ class BedService:
 
     @staticmethod
     def view_all_beds():
-        beds = Bed.query.order_by(Bed.bed_id).all()
+        beds = Bed.query.filter_by(
+            is_deleted=False
+        ).order_by(Bed.bed_id).all()
+
         return beds
 
     @staticmethod
     def search_bed(bed_id):
-        bed = db.session.get(Bed,bed_id)
+        bed = Bed.query.filter_by(
+            bed_id=bed_id,
+            is_deleted=False
+        ).first()
+
         return bed
 
     
@@ -139,7 +146,8 @@ class BedService:
     @staticmethod
     def filter_bed_by_ward(ward):
         beds = Bed.query.filter(
-            db.func.lower(Bed.ward) == ward.strip().lower()
+            db.func.lower(Bed.ward) == ward.strip().lower(),
+            Bed.is_deleted.is_(False)
         ).order_by(Bed.bed_id).all()
 
         return beds
@@ -153,7 +161,8 @@ class BedService:
             raise ValueError("Invalid bed status.")
 
         beds = Bed.query.filter_by(
-            status=status
+            status=status,
+            is_deleted=False
         ).order_by(Bed.bed_id).all()
 
         return beds
@@ -161,7 +170,8 @@ class BedService:
     @staticmethod
     def view_available_beds():
         beds = Bed.query.filter_by(
-            status="available"
+            status="available",
+            is_deleted=False
         ).order_by(Bed.bed_id).all()
 
         return beds
@@ -179,14 +189,8 @@ class BedService:
             )
 
         try:
-            db.session.delete(bed)
+            bed.is_deleted = True
             db.session.commit()
-
-        except IntegrityError:
-            db.session.rollback()
-            raise ValueError(
-                "Cannot delete this bed because related records exist."
-            )
 
         except Exception:
             db.session.rollback()

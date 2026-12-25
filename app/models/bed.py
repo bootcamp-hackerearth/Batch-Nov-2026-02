@@ -56,4 +56,9 @@ class Bed(db.Model):
         nullable=True
     )
 
+    is_deleted = db.Column(
+    db.Boolean,
+    nullable=False,
+    default=False
+)
 

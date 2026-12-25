@@ -8,6 +8,9 @@ class WardForecastingService:
 
     def get_historical_net_change(self, ward, reference_time):
 
+        if reference_time.tzinfo is None:
+            reference_time = reference_time.replace(tzinfo=timezone.utc)
+
         start_time = reference_time - timedelta(days=7)
 
         events = AdtEvent.query.filter_by(
@@ -24,6 +27,9 @@ class WardForecastingService:
         for event in events:
 
             event_time = event.received_at
+
+            if event_time.tzinfo is None:
+                event_time = event_time.replace(tzinfo=timezone.utc)
 
             if not (start_time <= event_time < reference_time):
                 continue
@@ -59,6 +65,7 @@ class WardForecastingService:
                     net_change[key] = net_change.get(key, 0) + 1
 
         return net_change
+
 
     def forecast_occupancy(self, ward, hours):
 
